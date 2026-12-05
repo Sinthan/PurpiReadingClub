@@ -1,0 +1,17 @@
+# Purpi Reading Club — Rewind
+
+Static site (HTML + CSS, no build step). Deploy as-is on GitHub Pages.
+
+```
+index.html              landing
+pages/                  one HTML file per page (rewind.html = placeholder)
+assets/img/             logo.png (original), splat.svg
+css/
+  main.css              entry point: imports only
+  base/                 tokens, reset, typography
+  layout/               page shell
+  components/           paper, ink, button, seal (reusable, page-agnostic)
+  pages/                page-specific layout (landing.css)
+```
+
+Rules: raw values only in `base/tokens.css`; components never reference pages; one stylesheet per concern; BEM-style class names.

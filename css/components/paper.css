@@ -1,0 +1,25 @@
+/* Layered torn sheets. .sheet carries the shadow, .sheet__paper carries the torn clip. */
+.stack { position: relative; width: min(1040px, 92vw); }
+.sheet { filter: drop-shadow(0 8px 12px rgb(60 40 10 / 0.28)); }
+.sheet__paper {
+  display: block;
+  height: 100%;
+  background: var(--grain), var(--paper);
+  clip-path: var(--tear);
+}
+.sheet--back, .sheet--mid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+  animation: sheet-in 0.9s var(--ease-out) both;
+  animation-delay: var(--delay);
+}
+.sheet--back { --tx: -14px; --ty: 12px; --rot: -2.4deg; --delay: 0s; }
+.sheet--back .sheet__paper { background: var(--grain), var(--paper-shade); }
+.sheet--mid { --tx: 10px; --ty: 6px; --rot: 1.4deg; --delay: 0.14s; z-index: 2; }
+.sheet--front { position: relative; z-index: 3; animation: sheet-in 0.9s 0.28s var(--ease-out) both; }
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translate(var(--tx, 0), calc(var(--ty, 0px) - 70px)) rotate(calc(var(--rot, 0deg) * 3)); }
+}
