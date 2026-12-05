@@ -3,16 +3,16 @@
   display: inline-block;
   animation: ink-bleed 0.8s var(--ease-out) both;
 }
-.ink-word:nth-child(1) { animation-delay: 0.7s; }
-.ink-word:nth-child(2) { animation-delay: 0.8s; }
-.ink-word:nth-child(3) { animation-delay: 0.9s; }
-.ink-word:nth-child(4) { animation-delay: 1s; }
-.ink-word:nth-child(5) { animation-delay: 1.1s; }
+.ink-word:nth-child(1) { animation-delay: 1.1s; }
+.ink-word:nth-child(2) { animation-delay: 1.2s; }
+.ink-word:nth-child(3) { animation-delay: 1.3s; }
+.ink-word:nth-child(4) { animation-delay: 1.4s; }
+.ink-word:nth-child(5) { animation-delay: 1.5s; }
 
 .ink-mark {
   color: var(--accent-dark);
   background: linear-gradient(var(--lavender), var(--lavender)) 0 88% / 0% 42% no-repeat;
-  animation: ink-bleed 0.8s 1.1s var(--ease-out) both, swipe 0.9s 1.6s var(--ease-out) forwards;
+  animation: ink-bleed 0.8s 1.5s var(--ease-out) both, swipe 0.9s 2.1s var(--ease-out) forwards;
 }
 
 .splat {

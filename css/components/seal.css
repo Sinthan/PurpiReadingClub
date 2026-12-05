@@ -1,15 +1,34 @@
-/* The club logo, used as-is (1:1), dropped on the sheets like a stamp. */
+/* The club logo, fixed in place. Three layers, one job each:
+   .seal = position + entrance, .seal__float = idle floating, .seal__tilt = reaction to input.
+   Pupils are overlaid on logo-base.png (original logo with the pupils painted out). */
 .seal {
   position: absolute;
   z-index: 4;
   width: var(--seal-size, clamp(240px, 33vw, 400px));
-  transform: rotate(-6deg);
   filter: drop-shadow(0 10px 14px rgb(60 40 10 / 0.35));
-  animation: seal-in 0.9s 0.55s var(--ease-spring) both, bob 5s 1.5s ease-in-out infinite;
+  animation: seal-in 0.9s 0.55s var(--ease-spring) both;
 }
-.seal img { width: 100%; height: auto; border-radius: 50%; }
-.seal:hover { animation: wobble 0.6s ease-in-out; }
+.seal__float { animation: float 7s 1.5s ease-in-out infinite; }
+.seal__tilt {
+  position: relative;
+  transform:
+    translate(calc(var(--tilt-x, 0) * 6px), calc(var(--tilt-y, 0) * 4px))
+    rotate(calc(-6deg + var(--tilt-x, 0) * 2deg));
+}
+.seal__img { width: 100%; height: auto; border-radius: 50%; }
+.seal__pupil {
+  position: absolute;
+  width: calc(11 / 640 * 100%);
+  aspect-ratio: 11 / 15;
+  border-radius: 50%;
+  background: rgb(50 60 85 / 0.5);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.seal__pupil--l { left: calc(var(--lx, 284.9) / 640 * 100%); top: calc(var(--ly, 260.7) / 640 * 100%); }
+.seal__pupil--r { left: calc(var(--rx, 356.2) / 640 * 100%); top: calc(var(--ry, 260.7) / 640 * 100%); }
 
 @keyframes seal-in { from { opacity: 0; scale: 1.7; rotate: 25deg; } }
-@keyframes bob { 50% { translate: 0 -8px; } }
-@keyframes wobble { 25% { rotate: -6deg; } 50% { rotate: 6deg; } 75% { rotate: -3deg; } }
+@keyframes float {
+  50% { transform: translateY(-5px) rotate(1.2deg); }
+}

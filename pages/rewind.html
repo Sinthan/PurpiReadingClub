@@ -3,21 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Rewind — Purpi Reading Club</title>
+  <title>Rewind 2026 — Purpi Reading Club</title>
+  <meta name="theme-color" content="#E2D1AA">
+  <link rel="icon" href="../assets/img/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Nunito:wght@400;700&display=swap">
   <link rel="stylesheet" href="../css/main.css">
 </head>
 <body class="page">
-  <main class="landing">
-    <div class="stack">
-      <section class="sheet sheet--front">
-        <div class="sheet__paper landing__content">
-          <h1 class="landing__title">In arrivo</h1>
-          <p class="lead">La sezione interattiva è in costruzione.</p>
-          <a class="button" href="../index.html"><span class="button__label">Torna all’inizio</span></a>
-        </div>
-      </section>
-    </div>
+  <!-- Costume sprites (coordinates in logo space, viewBox 150 150 340 340) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="c-neutro"></g>
+    <g id="c-alchimista"><path d="M246 196C250 140 390 140 394 196 360 172 280 172 246 196Z" fill="#d9a441"/><path d="M262 186C300 168 340 168 378 186" stroke="#b9822a" stroke-width="5" fill="none"/><circle cx="320" cy="162" r="9" fill="#c0392b"/></g>
+    <g id="c-risposta"><g transform="rotate(35 430 400)"><rect x="410" y="330" width="16" height="110" fill="#e8b94a" stroke="#8a6d2f" stroke-width="3"/><path d="M410 440 418 462 426 440Z" fill="#e9cfa4" stroke="#8a6d2f" stroke-width="3"/><rect x="410" y="322" width="16" height="14" fill="#e58a9b"/></g><g fill="none" stroke="#5b5775" stroke-width="4"><circle cx="214" cy="470" r="14"/><circle cx="250" cy="478" r="14"/><circle cx="286" cy="470" r="14" fill="#3b3560"/></g></g>
+    <g id="c-sottosuolo"><path d="M254 296Q277 308 300 296M340 296Q364 308 387 296" stroke="#5b5775" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M196 488H444M196 500H444" stroke="#3b3560" stroke-width="6"/></g>
+    <g id="c-senzanima"></g>
+    <g id="c-algernon"><circle cx="262" cy="182" r="30" fill="#fff" stroke="#bdb6d3" stroke-width="4"/><circle cx="262" cy="182" r="16" fill="#f4c6d3"/><circle cx="378" cy="182" r="30" fill="#fff" stroke="#bdb6d3" stroke-width="4"/><circle cx="378" cy="182" r="16" fill="#f4c6d3"/><ellipse cx="320" cy="302" rx="8" ry="6" fill="#f0a5b8"/><path d="M300 300 250 292M300 308 248 314M340 300 390 292M340 308 392 314" stroke="#8a8ea8" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="c-maestro"><path d="M258 190 248 134 302 166Z" fill="#2b2a36"/><path d="M382 190 392 134 338 166Z" fill="#2b2a36"/><path d="M300 300 250 292M300 308 248 314M340 300 390 292M340 308 392 314" stroke="#5b5775" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="c-piranesi" fill="#d9dcea" stroke="#9aa0bb" stroke-width="4" stroke-linejoin="round"><path d="M270 178C240 168 226 138 242 112 246 138 262 150 288 156Z"/><path d="M370 178C400 168 414 138 398 112 394 138 378 150 352 156Z"/><path d="M242 240 204 214 246 222Z"/><path d="M398 240 436 214 394 222Z"/></g>
+    <g id="c-shylock"></g>
+    <g id="c-norwegian"><path d="M240 250C232 130 408 130 400 250" fill="none" stroke="#3b3560" stroke-width="12" stroke-linecap="round"/><rect x="224" y="232" width="28" height="56" rx="12" fill="#5b5775"/><rect x="388" y="232" width="28" height="56" rx="12" fill="#5b5775"/><path class="leaf" d="M190 200q14-18 28 0-14 18-28 0z" fill="#d9822b"/><path class="leaf" d="M440 200q14-18 28 0-14 18-28 0z" fill="#b9582b"/></g>
+    <g id="c-intermittenza"><path d="M236 262C222 150 282 118 320 118 358 118 418 150 404 262L388 222C360 160 280 160 252 222Z" fill="#2d2a3c" opacity=".92"/><g transform="rotate(-14 424 432)"><rect x="392" y="410" width="64" height="44" rx="4" fill="#8b5cf6"/><path d="M392 412 424 436 456 412" stroke="#fff" stroke-width="3" fill="none"/></g></g>
+    <g id="c-shining"><path d="M250 200C262 150 380 150 392 200 372 188 360 196 345 188 330 198 312 188 296 196 280 188 266 198 250 200Z" fill="#fff" stroke="#b7c9e6" stroke-width="3"/><path d="M286 198 292 226 298 198ZM338 190 344 214 350 190Z" fill="#dff1ff"/></g>
+    <g id="c-zodiaco"><g class="spin"><circle cx="320" cy="245" r="150" fill="none" stroke="#a98433" stroke-width="4" stroke-dasharray="2 22" stroke-linecap="round"/></g><circle cx="320" cy="245" r="132" fill="none" stroke="#a98433" stroke-width="2" opacity=".6"/><path d="M320 86l6 12-6 12-6-12ZM170 250l6 12-6 12-6-12ZM470 250l6 12-6 12-6-12Z" fill="#a98433"/></g>
+    <g id="c-anima"><ellipse cx="320" cy="132" rx="62" ry="14" fill="none" stroke="#e0b54a" stroke-width="8"/></g>
+  </defs></svg>
+
+  <nav class="rw-nav" aria-label="Sezioni">
+    <a href="../index.html">← Home</a><a href="#numeri">Numeri</a><a href="#lettori">Lettori</a><a href="#cronologia">Cronologia</a><a href="#capitoli">Libri</a><a href="#prossimi">Prossimi</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="sheet panel reveal"><div class="sheet__paper panel__in hero">
+      <div>
+        <h1 class="rewind-mark">Rewind<span class="rewind-mark__year">2026</span></h1>
+        <p class="lead">12 libri, 3 lettori, 281 giorni di inchiostro. L’anno del Purpi Reading Club, numeri alla mano.</p>
+        <p class="cue">Scorri ↓</p>
+      </div>
+      <div class="octo" aria-hidden="true"><span class="octo__body"></span></div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="numeri"><div class="sheet__paper panel__in">
+      <h2>L’anno in <em>numeri</em></h2>
+      <div class="tiles">
+        <div class="tile"><b class="count" style="--n:12"></b><span>libri finiti (Anima in corso)</span></div>
+        <div class="tile"><b class="count count--dec" style="--n:3;--m:72"></b><span>voto medio su 5</span></div>
+        <div class="tile"><b class="count" style="--n:23"></b><span>giorni medi per libro</span></div>
+        <div class="tile"><b class="count count--pct" style="--n:84"></b><span>del tempo dal 1/1 al 1/12 passato su un libro</span></div>
+        <div class="tile"><b class="count" style="--n:5"></b><span>giorni: il libro più veloce (due a pari merito)</span></div>
+        <div class="tile"><b class="count" style="--n:2"></b><span>Peccati Capitali</span></div>
+      </div>
+      <p class="by">Fonte: registro dei libri letti del club. Durata = giorno di fine − giorno di inizio.</p>
+    </div></section>
+
+    <section class="sheet panel reveal" id="lettori"><div class="sheet__paper panel__in">
+      <h2>I tre <em>lettori</em></h2>
+      <div class="members">
+        <article class="member a"><img src="../assets/img/members/agostino.jpg" alt="Foto di Agostino" width="112" height="112"><h3>Agostino</h3><p>L’estremista</p>
+          <dl><dt>Media voti</dt><dd>3,84 (la più alta)</dd><dt>Voto più alto</dt><dd>Fiori per Algernon, 5</dd><dt>Voto più basso</dt><dd>Operazione Shylock, 2,75</dd><dt>Giorni per libro</dt><dd>5 · 5 · 50 · 50</dd></dl></article>
+        <article class="member d"><img src="../assets/img/members/domenico.jpg" alt="Foto di Domenico" width="112" height="112"><h3>Domenico</h3><p>Il metronomo</p>
+          <dl><dt>Media voti</dt><dd>3,75</dd><dt>Voti scelti</dt><dd>sempre tra 3,5 e 4</dd><dt>Voto più alto</dt><dd>Gli omicidi dello zodiaco, 4</dd><dt>Giorni medi</dt><dd>24,5</dd></dl></article>
+        <article class="member p"><img src="../assets/img/members/pasquale.jpg" alt="Foto di Pasquale" width="112" height="112"><h3>Pasquale</h3><p>Il velocista</p>
+          <dl><dt>Media voti</dt><dd>3,58 (senza La senzanima: 4,1)</dd><dt>Voto più alto</dt><dd>L’alchimista, 4,3</dd><dt>Voto più basso</dt><dd>La senzanima, 2</dd><dt>Giorni medi</dt><dd>18 (il più rapido)</dd><dt>In corso</dt><dd>Anima</dd></dl></article>
+      </div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="insight"><div class="sheet__paper panel__in">
+      <h2>Cosa ci dicono i <em>dati</em></h2>
+      <div class="insights">
+        <div class="insight"><b>4,4 vs 3,3</b><h3>Chi finisce presto, ama di più</h3><p>I 4 libri chiusi in al massimo 13 giorni valgono 4,4 di media. I 3 oltre i 40 giorni, 3,27.</p></div>
+        <div class="insight"><b>2 su 12</b><h3>Il limite dei 45 giorni</h3><p>Sforato solo da Operazione Shylock e Shining (50 giorni ciascuno). Il Maestro e Margherita si ferma a 41.</p></div>
+        <div class="insight"><b>5 giorni</b><h3>Il record</h3><p>Risposta Multipla e Fiori per Algernon. Il secondo ha anche l’unico 5 dell’anno.</p></div>
+        <div class="insight"><b>53 giorni</b><h3>Di pausa totale</h3><p>La più lunga: 14 giorni (23/5 → 6/6), dopo Piranesi. Dopo Shylock, solo 2 giorni prima di Norwegian Wood.</p></div>
+        <div class="insight"><b>3 × 4</b><h3>Il 4 è re</h3><p>Piranesi, L’intermittenza della Morte e Gli omicidi dello zodiaco: tutti a 4. Mediana generale: 3,88.</p></div>
+        <div class="insight"><b>5 + 7</b><h3>Partenza a razzo</h3><p>5 libri nei primi 73 giorni dell’anno, 7 nei successivi 261.</p></div>
+      </div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="cronologia"><div class="sheet__paper panel__in">
+      <h2>Cronologia e <em>voti</em></h2>
+      <p class="legend"><span class="p">Pasquale</span><span class="a">Agostino</span><span class="d">Domenico</span><span style="--c:var(--sin)">Oltre i 45 giorni</span></p>
+      <ul class="gantt">
+        <li class="p"><span>Alchimista</span><div><i style="--s:0;--d:12"></i></div></li>
+        <li class="a"><span>Risposta Mult.</span><div><i style="--s:15;--d:5"></i></div></li>
+        <li class="d"><span>Sottosuolo</span><div><i style="--s:22;--d:24"></i></div></li>
+        <li class="p"><span>Senzanima</span><div><i style="--s:48;--d:18"></i></div></li>
+        <li class="a"><span>Algernon</span><div><i style="--s:68;--d:5"></i></div></li>
+        <li class="d"><span>Maestro</span><div><i style="--s:76;--d:41"></i></div></li>
+        <li class="p"><span>Piranesi</span><div><i style="--s:122;--d:20"></i></div></li>
+        <li class="a over"><span>Shylock</span><div><i style="--s:156;--d:50"></i></div></li>
+        <li class="d"><span>Norwegian Wood</span><div><i style="--s:208;--d:20"></i></div></li>
+        <li class="p"><span>Intermittenza</span><div><i style="--s:239;--d:23"></i></div></li>
+        <li class="a over"><span>Shining</span><div><i style="--s:267;--d:50"></i></div></li>
+        <li class="d"><span>Zodiaco</span><div><i style="--s:321;--d:13"></i></div></li>
+      </ul>
+      <h2 style="font-size:1.6rem">Classifica</h2>
+      <ul class="bars">
+        <li><span>Fiori per Algernon</span><i style="--v:5"></i><b>5</b></li>
+        <li><span>L’alchimista</span><i style="--v:4.3"></i><b>4,3</b></li>
+        <li><span>Risposta Multipla</span><i style="--v:4.3"></i><b>4,3</b></li>
+        <li><span>Piranesi</span><i style="--v:4"></i><b>4</b></li>
+        <li><span>L’intermittenza della Morte</span><i style="--v:4"></i><b>4</b></li>
+        <li><span>Gli omicidi dello zodiaco</span><i style="--v:4"></i><b>4</b></li>
+        <li><span>Il maestro e Margherita</span><i style="--v:3.75"></i><b>3,75</b></li>
+        <li><span>Norwegian Wood</span><i style="--v:3.75"></i><b>3,75</b></li>
+        <li><span>Ricordi dal sottosuolo</span><i style="--v:3.5"></i><b>3,5</b></li>
+        <li><span>Shining</span><i style="--v:3.3"></i><b>3,3</b></li>
+        <li class="sin"><span>Operazione Shylock</span><i style="--v:2.75"></i><b>2,75</b></li>
+        <li class="sin"><span>La senzanima</span><i style="--v:2"></i><b>2</b></li>
+      </ul>
+    </div></section>
+
+    <section class="sheet panel" id="capitoli"><div class="sheet__paper panel__in">
+      <h2>Un libro, un <em>costume</em></h2>
+      <div class="chapters">
+        <article class="chapter chapter--alchimista reveal" style="--v:4.3"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-alchimista"/></svg></div><div><h3>L’alchimista</h3><p class="by">Paulo Coelho · scelto da Pasquale</p><p class="facts"><span>1/1 → 13/1</span><span>12 giorni</span></p><p class="score"><b>4,3</b>/ 5</p><blockquote>«Sinceramente bella sorpresa»</blockquote></div></article>
+        <article class="chapter chapter--risposta reveal" style="--v:4.3"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-risposta"/></svg></div><div><h3>Risposta Multipla</h3><p class="by">Alejandro Zambra · scelto da Agostino</p><p class="facts"><span>16/1 → 21/1</span><span>5 giorni</span></p><p class="score"><b>4,3</b>/ 5</p><blockquote>«Un libro esperimento ben riuscito»</blockquote></div></article>
+        <article class="chapter chapter--sottosuolo reveal" style="--v:3.5"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-sottosuolo"/></svg></div><div><h3>Ricordi dal sottosuolo</h3><p class="by">Fedor Dostoevskij · scelto da Domenico</p><p class="facts"><span>23/1 → 16/2</span><span>24 giorni</span></p><p class="score"><b>3,5</b>/ 5</p><blockquote>«Malato, surreale, fanatico, egotista e spudorato. Adoro»</blockquote></div></article>
+        <article class="chapter chapter--senzanima reveal" style="--v:2"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-senzanima"/></svg></div><div><h3>La senzanima<span class="stamp">Peccato Capitale</span></h3><p class="by">Owen Morgan · scelto da Pasquale</p><p class="facts"><span>18/2 → 8/3</span><span>18 giorni</span></p><p class="score"><b>2</b>/ 5</p><p class="by">Nessuna review nel registro.</p></div></article>
+        <article class="chapter chapter--algernon reveal" style="--v:5"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-algernon"/></svg></div><div><h3>Fiori per Algernon</h3><p class="by">Daniel Keyes · scelto da Agostino</p><p class="facts"><span>10/3 → 15/3</span><span>5 giorni</span></p><p class="score"><b>5</b>/ 5</p><blockquote>«Je suis Charlie Gordon»</blockquote></div></article>
+        <article class="chapter chapter--maestro reveal" style="--v:3.75"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-maestro"/></svg></div><div><h3>Il maestro e Margherita</h3><p class="by">Michail Bulgakov · scelto da Domenico</p><p class="facts"><span>18/3 → 28/4</span><span>41 giorni</span></p><p class="score"><b>3,75</b>/ 5</p><blockquote>«Le bizzarre avventure di Ponzio Pilato»</blockquote></div></article>
+        <article class="chapter chapter--piranesi reveal" style="--v:4"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-piranesi"/></svg></div><div><h3>Piranesi</h3><p class="by">Susanna Clarke · scelto da Pasquale</p><p class="facts"><span>3/5 → 23/5</span><span>20 giorni</span></p><p class="score"><b>4</b>/ 5</p><blockquote>«Bel flusso bel mondo ma un wrap up che lascia a desiderare»</blockquote></div></article>
+        <article class="chapter chapter--shylock reveal" style="--v:2.75"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-shylock"/></svg></div><div><h3>Operazione Shylock<span class="stamp">Peccato Capitale</span></h3><p class="by">Philip Roth · scelto da Agostino</p><p class="facts"><span>6/6 → 26/7</span><span>50 giorni</span></p><p class="score"><b>2,75</b>/ 5</p><blockquote>«Una storia interessante e avvolgente che però non coinvolge fino all’ultimo»</blockquote></div></article>
+        <article class="chapter chapter--norwegian reveal" style="--v:3.75"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-norwegian"/></svg></div><div><h3>Norwegian Wood</h3><p class="by">Haruki Murakami · scelto da Domenico</p><p class="facts"><span>28/7 → 17/8</span><span>20 giorni</span></p><p class="score"><b>3,75</b>/ 5</p><blockquote>«Sturmtruppen best waifu.»</blockquote></div></article>
+        <article class="chapter chapter--intermittenza reveal" style="--v:4"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-intermittenza"/></svg></div><div><h3>L’intermittenza della Morte</h3><p class="by">José Saramago · scelto da Pasquale</p><p class="facts"><span>28/8 → 20/9</span><span>23 giorni</span></p><p class="score"><b>4</b>/ 5</p><blockquote>«Intermettendo l’intermittenza ho capito che intermettere mi intermezza.»</blockquote></div></article>
+        <article class="chapter chapter--shining reveal" style="--v:3.3"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-shining"/></svg></div><div><h3>Shining</h3><p class="by">Stephen King · scelto da Agostino</p><p class="facts"><span>25/9 → 14/11</span><span>50 giorni</span></p><p class="score"><b>3,3</b>/ 5</p><blockquote>«Vorrei capire come mai quel fesso di Kubrick ha fatto certe scelte»</blockquote></div></article>
+        <article class="chapter chapter--zodiaco reveal" style="--v:4"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-zodiaco"/></svg></div><div><h3>Gli omicidi dello zodiaco</h3><p class="by">Soji Shimada · scelto da Domenico</p><p class="facts"><span>18/11 → 1/12</span><span>13 giorni</span></p><p class="score"><b>4</b>/ 5</p><blockquote>«Un peccato il formato digitale per un libro del genere.»</blockquote></div></article>
+        <article class="chapter chapter--anima reveal"><div class="octo" aria-hidden="true"><span class="octo__body"></span><svg class="octo__acc" viewBox="150 150 340 340"><use href="#c-anima"/></svg></div><div><h3>Anima</h3><p class="by">Wajdi Mouawad · scelto da Pasquale</p><p class="facts"><span>In corso</span></p><p class="by">Date e voto non ancora nel registro.</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="prossimi"><div class="sheet__paper panel__in">
+      <h2>Prossime <em>fermate</em></h2>
+      <p class="lead">Per rotazione, dopo Anima tocca ad Agostino: si vota un libro della sua lista.</p>
+      <ul class="picks a">
+        <li>Audition, Katie Kitamura</li><li>La vita invisibile di Addie LaRue, Victoria Schwab</li><li>Meridiano di sangue, Cormac McCarthy</li><li>Ubik, Philip K. Dick</li><li>Il terzo poliziotto, Flann O’Brien</li><li>Nuda Proprietà, Karen Pinkus</li>
+      </ul>
+      <details><summary>Lista di Domenico</summary><ul class="picks d"><li>Il buio oltre la siepe, Harper Lee</li><li>Mattatoio n. 5, Kurt Vonnegut</li><li>Ieri, Agota Kristof</li><li>Il Terzo Reich, Roberto Bolaño</li><li>Il Suggeritore, Donato Carrisi</li><li>Il giovane Holden, J. D. Salinger</li></ul></details>
+      <details><summary>Lista di Pasquale</summary><ul class="picks p"><li>Storia di due anime, Alex Landragin</li><li>L’insostenibile leggerezza dell’essere, Milan Kundera</li><li>Zia Mame, Patrick Dennis</li><li>La breve favolosa vita di Oscar Wao, Junot Díaz</li><li>Stoner, John Edward Williams</li><li>Génie la matta, Inès Cagnati</li></ul></details>
+    </div></section>
   </main>
 </body>
 </html>

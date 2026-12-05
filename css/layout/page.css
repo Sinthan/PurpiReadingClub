@@ -19,6 +19,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  animation: fade-in 0.8s 1.4s both;
+  animation: fade-in 0.8s 2s both;
 }
 @keyframes fade-in { from { opacity: 0; } }

@@ -1,0 +1,25 @@
+/* Octopus mascot: logo cropped to the octopus + per-book costume (SVG accessories + body filter). */
+.octo { --logo: url("../../assets/img/logo-octopus.png"); position: relative; width: 100%; aspect-ratio: 1; animation: float 6s ease-in-out infinite; }
+.octo__body { position: absolute; inset: 0; background: var(--logo) center / 100% no-repeat; filter: saturate(1.7) contrast(1.05); }
+.octo__acc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.octo__acc .leaf { animation: fall 5s linear infinite; }
+.octo__acc .spin { animation: spin 40s linear infinite; transform-box: fill-box; transform-origin: center; }
+
+.chapter--algernon .octo__body { filter: brightness(1.9) saturate(0.15); }
+.chapter--piranesi .octo__body { filter: grayscale(0.7) brightness(1.15); }
+.chapter--maestro .octo__body { filter: brightness(0.28) saturate(0.6); }
+.chapter--shining .octo__body { filter: hue-rotate(150deg) saturate(1.5) brightness(1.1); }
+.chapter--alchimista .octo__body { filter: sepia(0.8) saturate(1.6); }
+.chapter--sottosuolo .octo__body { filter: grayscale(1) brightness(0.75); }
+.chapter--norwegian .octo__body { filter: sepia(0.5) saturate(1.7) hue-rotate(-20deg); }
+.chapter--zodiaco .octo__body { filter: hue-rotate(200deg) saturate(1.4); }
+.chapter--intermittenza .octo__body { filter: hue-rotate(20deg) saturate(1.9) brightness(0.8); }
+.chapter--senzanima .octo { opacity: 0.5; filter: grayscale(1); }
+.chapter--anima .octo__acc { filter: drop-shadow(0 0 10px #f3d36b); }
+.chapter--shylock .octo::after {
+  content: ""; position: absolute; inset: 0; opacity: 0.5; filter: hue-rotate(70deg);
+  background: var(--logo) center / 100% no-repeat; transform: scaleX(-1) translateX(-24%);
+}
+
+@keyframes fall { 0% { transform: translateY(-30px) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(130px) rotate(200deg); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }

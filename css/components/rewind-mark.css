@@ -1,0 +1,35 @@
+/* Big "Rewind 2026" wordmark: the loudest element of the landing. */
+.rewind-mark {
+  position: relative;
+  width: fit-content;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 11.5vw, 8.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  color: var(--accent-dark);
+  text-shadow: 0.04em 0.04em 0 var(--lavender);
+  transform: rotate(-2.5deg);
+  transform-origin: left bottom;
+  animation: rewind-in 1s 0.8s var(--ease-out) both;
+}
+.rewind-mark__year {
+  position: absolute;
+  right: -0.05em;
+  bottom: -0.3em;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.16em;
+  letter-spacing: 0.1em;
+  text-shadow: none;
+  transform: rotate(5deg);
+}
+
+@keyframes rewind-in {
+  from { opacity: 0; letter-spacing: 0.1em; filter: blur(10px); transform: translateX(70px) skewX(-16deg) rotate(-2.5deg); }
+}

@@ -1,0 +1,45 @@
+/* Rewind page layout, chapters and scroll reveals (pure CSS). */
+.rw-nav { position: sticky; top: 0; z-index: 20; display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.7rem 1rem; background: rgb(226 209 170 / 0.88); backdrop-filter: blur(6px); font-weight: 700; font-size: 0.85rem; scrollbar-width: none; }
+.rw-nav a { white-space: nowrap; padding: 0.4rem 0.9rem; border-radius: 999px; text-decoration: none; background: rgb(255 255 255 / 0.4); }
+.rw-nav a:first-child { margin-right: auto; background: var(--accent); color: var(--on-accent); }
+.wrap { width: min(1040px, 100% - 2rem); margin: 0 auto; display: grid; gap: clamp(2rem, 6vw, 4rem); padding: 2rem 0 5rem; }
+.panel__in { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem) clamp(3rem, 8vw, 5.5rem); }
+.panel h2 { font: 900 clamp(2rem, 6vw, 3.4rem) / 1 var(--font-display); letter-spacing: -0.03em; }
+.panel h2 em { color: var(--accent); font-weight: 600; }
+.hero { grid-template-columns: 1.3fr 1fr; align-items: center; }
+.hero .octo { max-width: 340px; justify-self: center; }
+.cue { font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.8rem; color: var(--accent); animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+.chapters { counter-reset: ch; display: grid; gap: 1.25rem; }
+.chapter { counter-increment: ch; position: relative; overflow: hidden; display: grid; grid-template-columns: clamp(110px, 28vw, 230px) 1fr; gap: clamp(0.75rem, 3vw, 2rem); align-items: center; padding: 1.25rem; border-radius: 1.25rem; background: rgb(255 255 255 / 0.5); }
+.chapter::before { content: counter(ch, decimal-leading-zero); position: absolute; right: 0.8rem; top: 0; font: 900 clamp(3.5rem, 12vw, 7rem) / 1 var(--font-display); color: var(--lavender); opacity: 0.7; }
+.chapter > * { position: relative; }
+.chapter h3 { font: 900 clamp(1.4rem, 4vw, 2.2rem) / 1.05 var(--font-display); letter-spacing: -0.02em; }
+.by, .facts { font-size: 0.9rem; color: var(--ink-soft); }
+.facts span + span::before { content: "·"; margin: 0 0.4rem; }
+.score { display: flex; align-items: baseline; gap: 0.3rem; margin: 0.4rem 0; font-weight: 700; }
+.score b { font: 900 2.6rem / 1 var(--font-display); color: var(--accent-dark); }
+.score::after { content: ""; flex: 0 0 min(9rem, 40%); height: 0.5rem; border-radius: 99px; background: linear-gradient(90deg, var(--accent) calc(var(--v) / 5 * 100%), rgb(0 0 0 / 0.08) 0); }
+.chapter blockquote { font: italic 1.05rem / 1.35 var(--font-display); color: var(--ink-soft); padding-left: 0.8rem; border-left: 4px solid var(--lavender); }
+.stamp { display: inline-block; margin-left: 0.5rem; padding: 0.1em 0.5em; border: 3px solid var(--sin); color: var(--sin); font-size: 0.75rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-6deg); }
+
+@media (min-width: 761px) {
+  .chapter:nth-child(even) { grid-template-columns: 1fr clamp(110px, 28vw, 230px); }
+  .chapter:nth-child(even) .octo { order: 2; }
+}
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero .octo { order: -1; max-width: 220px; } }
+
+@property --n { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --m { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@keyframes rise { from { opacity: 0; translate: 0 48px; rotate: -1.2deg; } }
+@keyframes grow { from { width: 0; } }
+@keyframes count { from { --n: 0; --m: 0; } }
+@keyframes stamp-in { from { opacity: 0; scale: 2.4; } }
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .bars i, .gantt i { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+  .count { animation: count linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .stamp { animation: stamp-in linear both; animation-timeline: view(); animation-range: entry 30% entry 90%; }
+}
+@media (min-width: 761px) { .chapter:nth-child(even)::before { right: auto; left: 1rem; opacity: 0.45; } }

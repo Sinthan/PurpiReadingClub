@@ -16,7 +16,7 @@
   text-decoration: none;
   box-shadow: 0 6px 0 var(--accent-dark);
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-  animation: pop-in 0.7s 1.9s var(--ease-spring) both;
+  animation: pop-in 0.7s 2.4s var(--ease-spring) both;
 }
 .button::before, .button::after {
   content: "";
