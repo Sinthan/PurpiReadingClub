@@ -1,19 +1,21 @@
 # Purpi Reading Club — Rewind
 
 Static site (HTML + CSS + one small JS module, no build step). Deploy as-is on GitHub Pages.
-Screens, in order: `index.html` → `pages/rewind.html` → `pages/recensioni.html` (prev/next buttons, no navbar).
+Screens, in order: `index.html` → `pages/rewind.html` → `pages/recensioni.html` → `pages/quizzetone.html` (prev/next buttons, no navbar).
 
 ```
 index.html                 landing
 pages/
   rewind.html              numbers, readers, insights, timeline, ranking
   recensioni.html          quotes, quiz, remix, stats on reviews, "Caso da analizzare"
+  quizzetone.html          "Il quizzetone, non quello di Zambra": televote with club rankings
 assets/img/
   logo.png                 original logo
   logo-base.png            logo without pupils (landing eyes animation)
   logo-octopus.png         octopus only, transparent (mascot)
   costumes/<book>.svg      octopus costumes, used ONLY next to a specific book
   members/<name>.jpg       reader photos
+  caso/<name>.jpg          La senzanima "reviews" (pictures from the club PDF)
   splat.svg
 data/
   risposte-<reader>.json   exported answers, one file per reader (upload replaces it)
@@ -22,8 +24,8 @@ css/
   base/                    tokens (incl. reader colours), reset, typography
   layout/                  page shell, panels
   components/              paper, ink, reveal, reader, rewind-mark, button, pager, seal,
-                           octo, stamp, stats, quote, quiz, remix, case-file, action, profile
-  pages/                   landing, rewind, reviews (page-only rules)
+                           octo, stamp, stats, quote, quiz, remix, case-file, action, profile, televote
+  pages/                   landing, rewind, reviews, quizzetone (page-only rules)
 js/                        classic scripts (no modules), so pages also work opened from disk
   paper.js                 every page: random paper material, colour and torn edge per sheet
   seal-motion.js           landing: pupils follow mouse (desktop) / scroll (touch)
@@ -31,6 +33,9 @@ js/                        classic scripts (no modules), so pages also work open
   player.js                game pages: "Giochi come X" badge
   data/readers.js          the three readers (shared)
   data/reviews.js          written reviews from the PDF + hand-picked remix presets
+  data/library.js          inside the books: characters, couples, animals, places, twists, scenes
+  data/quizzetone.js       televote questions (each draws its options from library.js)
+  quizzetone.js            televote: podium per question, club ranking
   lib/utils.js             shared helpers (sentence split, shuffle, octopus markup)
   lib/profile.js           reader profiles: browser copy + exported files in data/
   quiz.js                  "Indovina chi l'ha scritto": random rounds
@@ -59,3 +64,10 @@ pages read with `PURPI.profile.load(id)` / `loadAll()`.
 
 - Everyone: replace the three files in `data/` with the empty ones (git history has them).
 - One device: clear the site's data in the browser ("Chi sei?" and the local copy).
+
+## Il quizzetone
+
+Add a question with one line in `js/data/quizzetone.js`, e.g.
+`{ id: "best-pg-maschile", category: "personaggi", title: "Best pg maschile", from: "characters", where: { gender: "m", roles: ["protagonist", "main"] } }`.
+Options come from `js/data/library.js`; add characters/places/etc. there. Votes are saved as
+`answers/quizzetone_<id>` = [gold, silver, bronze] and exported with the reader's file.

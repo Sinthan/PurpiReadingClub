@@ -24,6 +24,14 @@
   --c-pasquale-ink: #755604;
   --c-pasquale-soft: #f7e6ad;
 
+  /* Televote medals */
+  --medal-gold: #e0b53a;
+  --medal-gold-soft: #f6e7b3;
+  --medal-silver: #b9bdc7;
+  --medal-silver-soft: #eceef2;
+  --medal-bronze: #d9915e;
+  --medal-bronze-soft: #f3dccb;
+
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Nunito", system-ui, sans-serif;
 

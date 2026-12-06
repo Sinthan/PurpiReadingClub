@@ -1,4 +1,5 @@
 /* Page shell: aged-paper background and header. */
+html { overflow-x: hidden; } /* tilted sheets and splats never cause sideways scrolling (iOS too) */
 .page {
   position: relative;
   min-height: 100svh;

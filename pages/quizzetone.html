@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Il quizzetone — Purpi Reading Club</title>
+  <meta name="description" content="Il televoto di fine anno del Purpi Reading Club: personaggi, coppie, colpi di scena e libri.">
+  <meta name="theme-color" content="#E2D1AA">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,600&family=Nunito:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="page page--story">
+  <main class="wrap" data-tv data-costumes="../assets/img/costumes/">
+    <section class="sheet panel reveal"><div class="sheet__paper panel__in panel__in--hero">
+      <div class="tv-hero">
+        <h1 class="rewind-mark rewind-mark--long">Quizzetone<span class="rewind-mark__year">2026</span></h1>
+        <p class="tv-hero__kicker">Il quizzetone, non quello di Zambra</p>
+        <p class="lead">Il televoto di fine anno. Per ogni domanda scegli il tuo podio: oro 3 punti, argento 2, bronzo 1. La classifica del club somma i voti di tutti.</p>
+        <p class="tv-progress">Hai votato <b data-tv-progress>0 / 16</b> domande</p>
+        <p class="player" data-player hidden></p>
+      </div>
+      <div class="octo" aria-hidden="true"><span class="octo__body"></span></div>
+    </div></section>
+
+    <noscript><p class="panel__note">Per votare serve JavaScript.</p></noscript>
+
+    <section class="sheet panel reveal" id="personaggi"><div class="sheet__paper panel__in">
+      <h2>I <em>personaggi</em></h2>
+      <div class="tv-list" data-tv-category="personaggi"><p data-tv-loading>Carico le domande…</p></div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="coppie"><div class="sheet__paper panel__in">
+      <h2>Coppie e <em>animali</em></h2>
+      <div class="tv-list" data-tv-category="coppie"><p data-tv-loading>Carico le domande…</p></div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="momenti"><div class="sheet__paper panel__in">
+      <h2>I <em>momenti</em></h2>
+      <div class="tv-list" data-tv-category="momenti"><p data-tv-loading>Carico le domande…</p></div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="luoghi"><div class="sheet__paper panel__in">
+      <h2>I <em>luoghi</em></h2>
+      <div class="tv-list" data-tv-category="luoghi"><p data-tv-loading>Carico le domande…</p></div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="libri"><div class="sheet__paper panel__in">
+      <h2>I <em>libri</em></h2>
+      <div class="tv-list" data-tv-category="libri"><p data-tv-loading>Carico le domande…</p></div>
+    </div></section>
+
+    <section class="sheet panel reveal" id="ribasso"><div class="sheet__paper panel__in">
+      <h2>Gara al <em>ribasso</em></h2>
+      <p class="panel__note">Bonus, per chi se la sente.</p>
+      <div class="tv-list" data-tv-category="ribasso"><p data-tv-loading>Carico le domande…</p></div>
+    </div></section>
+  </main>
+
+  <template id="tv-q-tpl">
+    <article class="tv-q">
+      <header class="tv-q__head">
+        <p class="tv-q__madeup" data-madeup hidden>Proposta del polpo</p>
+        <h3 data-title></h3>
+        <p class="tv-q__hint" data-hint hidden></p>
+      </header>
+      <div class="tv-opts" role="group" data-opts></div>
+      <p class="tv-q__mine" data-mine aria-live="polite"></p>
+      <details class="tv-res">
+        <summary>Classifica del club</summary>
+        <ol class="tv-res__list" data-results></ol>
+        <p class="tv-res__who" data-voters></p>
+      </details>
+    </article>
+  </template>
+
+  <nav class="pager" aria-label="Schermate">
+    <a class="pager__btn pager__btn--prev" href="recensioni.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="pager__label"><span class="pager__kicker">Indietro</span>Recensioni</span></a>
+  </nav>
+
+  <script src="../js/paper.js"></script>
+  <script defer src="../js/data/readers.js"></script>
+  <script defer src="../js/data/library.js"></script>
+  <script defer src="../js/data/quizzetone.js"></script>
+  <script defer src="../js/lib/profile.js"></script>
+  <script defer src="../js/player.js"></script>
+  <script defer src="../js/quizzetone.js"></script>
+</body>
+</html>

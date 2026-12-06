@@ -21,6 +21,8 @@
 @import "components/remix.css";
 @import "components/case-file.css";
 @import "components/profile.css";
+@import "components/televote.css";
 @import "pages/landing.css";
 @import "pages/rewind.css";
 @import "pages/reviews.css";
+@import "pages/quizzetone.css";

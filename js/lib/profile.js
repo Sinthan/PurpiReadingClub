@@ -127,8 +127,14 @@
     }
   }
 
-  /* The reader's exported file in the repo (data/risposte-<id>.json); null if missing or invalid. */
-  async function fetchFile(id) {
+  /* The reader's exported file in the repo (data/risposte-<id>.json); null if missing or invalid.
+     Fetched once per page load. */
+  const fileCache = {};
+  function fetchFile(id) {
+    if (!fileCache[id]) fileCache[id] = fetchFileNow(id);
+    return fileCache[id];
+  }
+  async function fetchFileNow(id) {
     try {
       const res = await fetch(new URL(fileName(id), DATA_URL), { cache: "no-store" });
       if (!res.ok) return null;

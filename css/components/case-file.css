@@ -12,9 +12,9 @@
 .exhibit { margin: 0; display: grid; gap: 0.9rem; align-content: start; padding: 0.9rem 0.9rem 1.1rem; background: var(--card); box-shadow: 0 8px 16px rgb(60 40 10 / 0.18); rotate: var(--r, -1deg); }
 .exhibit:nth-child(2) { --r: 1.2deg; }
 .exhibit:nth-child(3) { --r: -0.6deg; }
-.exhibit__photo { position: relative; display: grid; place-items: center; align-content: center; gap: 0.4rem; aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg, var(--c-soft) 0 12px, rgb(255 255 255 / 0.55) 12px 24px); border: 2px dashed var(--c-ink); color: var(--c-ink); font-size: 0.8rem; font-weight: 700; }
-.exhibit__photo svg { width: 40px; height: 40px; }
-.exhibit__tag { position: absolute; top: -0.7rem; left: 0.75rem; padding: 0.15rem 0.6rem; background: var(--c-strong); color: var(--c-on); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; rotate: -3deg; }
+.exhibit__photo { position: relative; aspect-ratio: 5 / 4; background: var(--ink); border: 3px solid var(--c); }
+.exhibit__img { width: 100%; height: 100%; object-fit: cover; }
+.exhibit__tag { position: absolute; z-index: 1; top: -0.7rem; left: 0.75rem; padding: 0.15rem 0.6rem; background: var(--c-strong); color: var(--c-on); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; rotate: -3deg; }
 .exhibit__body { display: grid; gap: 0.5rem; font-size: 0.93rem; line-height: 1.45; }
 .exhibit__by { display: flex; align-items: center; gap: 0.5rem; --avatar: 36px; }
 .exhibit__body b { color: var(--c-ink); }
