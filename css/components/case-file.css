@@ -1,0 +1,24 @@
+/* Case file ("Caso da analizzare"): facts, exhibits, hypotheses, verdict. */
+.case { display: grid; gap: 1.25rem; }
+.case__head { display: grid; grid-template-columns: 1fr clamp(90px, 20vw, 150px); gap: 1rem; align-items: center; }
+.case__kicker { display: inline-block; margin-bottom: 0.5rem; padding: 0.15rem 0.6rem; border: 2px solid var(--sin); color: var(--sin); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; rotate: -2deg; }
+.case__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.case__facts > div { padding: 0.6rem 0.75rem; border-bottom: 1px dashed rgb(46 43 69 / 0.2); }
+.case__facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.case__facts dd { margin: 0.15rem 0 0; font: 700 1.05rem / 1.3 var(--font-display); }
+.case__sub { margin-top: 0.75rem; font: 900 1.5rem / 1 var(--font-display); }
+
+.exhibits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; }
+.exhibit { margin: 0; display: grid; gap: 0.9rem; align-content: start; padding: 0.9rem 0.9rem 1.1rem; background: var(--card); box-shadow: 0 8px 16px rgb(60 40 10 / 0.18); rotate: var(--r, -1deg); }
+.exhibit:nth-child(2) { --r: 1.2deg; }
+.exhibit:nth-child(3) { --r: -0.6deg; }
+.exhibit__photo { position: relative; display: grid; place-items: center; align-content: center; gap: 0.4rem; aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg, var(--c-soft) 0 12px, rgb(255 255 255 / 0.55) 12px 24px); border: 2px dashed var(--c-ink); color: var(--c-ink); font-size: 0.8rem; font-weight: 700; }
+.exhibit__photo svg { width: 40px; height: 40px; }
+.exhibit__tag { position: absolute; top: -0.7rem; left: 0.75rem; padding: 0.15rem 0.6rem; background: var(--c-strong); color: var(--c-on); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; rotate: -3deg; }
+.exhibit__body { display: grid; gap: 0.5rem; font-size: 0.93rem; line-height: 1.45; }
+.exhibit__by { display: flex; align-items: center; gap: 0.5rem; --avatar: 36px; }
+.exhibit__body b { color: var(--c-ink); }
+
+.case__hyp { display: grid; gap: 0.6rem; padding-left: 1.5rem; font-size: 1rem; }
+.case__hyp li::marker { font: 900 1.1rem var(--font-display); color: var(--sin); }
+.case__verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 0.5rem; font: italic 600 1.15rem / 1.3 var(--font-display); }

@@ -10,6 +10,7 @@
 @import "components/reader.css";
 @import "components/rewind-mark.css";
 @import "components/button.css";
+@import "components/action.css";
 @import "components/pager.css";
 @import "components/seal.css";
 @import "components/octo.css";
@@ -18,7 +19,8 @@
 @import "components/quote.css";
 @import "components/quiz.css";
 @import "components/remix.css";
-@import "components/voices.css";
+@import "components/case-file.css";
+@import "components/profile.css";
 @import "pages/landing.css";
 @import "pages/rewind.css";
 @import "pages/reviews.css";

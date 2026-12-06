@@ -36,6 +36,16 @@
             </span>
           </h1>
           <p class="lead">Un anno di club a suon di voti, review e bestemmie</p>
+          <fieldset class="whoami" id="chi-sei" data-whoami hidden>
+            <legend class="whoami__q">Chi sei?</legend>
+            <div class="whoami__opts">
+              <label class="whoami__opt is-agostino"><input type="radio" name="whoami" value="agostino"><img class="avatar" src="assets/img/members/agostino.jpg" alt="" width="40" height="40">Agostino</label>
+              <label class="whoami__opt is-domenico"><input type="radio" name="whoami" value="domenico"><img class="avatar" src="assets/img/members/domenico.jpg" alt="" width="40" height="40">Domenico</label>
+              <label class="whoami__opt is-pasquale"><input type="radio" name="whoami" value="pasquale"><img class="avatar" src="assets/img/members/pasquale.jpg" alt="" width="40" height="40">Pasquale</label>
+            </div>
+            <p class="whoami__status" data-whoami-status aria-live="polite"></p>
+            <button class="whoami__leave" type="button" data-whoami-leave hidden>Gioca senza profilo</button>
+          </fieldset>
           <a class="button" href="pages/rewind.html"><span class="button__label">Spruzzati tutto</span></a>
         </div>
       </section>
@@ -57,6 +67,9 @@
     <i class="splat splat--4" aria-hidden="true"></i>
   </main>
 
-  <script type="module" src="js/seal-motion.js"></script>
+  <script defer src="js/data/readers.js"></script>
+  <script defer src="js/lib/profile.js"></script>
+  <script defer src="js/whoami.js"></script>
+  <script defer src="js/seal-motion.js"></script>
 </body>
 </html>

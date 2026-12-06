@@ -1,0 +1,10 @@
+/* Secondary action button for in-page interactions (quiz, remix). The landing CTA is .button. */
+.action { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 1.4rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 1rem var(--font-body); cursor: pointer; box-shadow: 0 5px 0 var(--accent-dark); transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out); }
+.action[hidden] { display: none; }
+.action svg { width: 20px; height: 20px; flex: none; transition: rotate 0.4s var(--ease-out); }
+.action:hover { transform: translateY(-2px); }
+.action:hover svg { rotate: 180deg; }
+.action:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+.action:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.action--ghost { background: var(--card); color: var(--accent-dark); box-shadow: 0 5px 0 rgb(60 40 10 / 0.22); }
+.action--ghost:active { box-shadow: 0 2px 0 rgb(60 40 10 / 0.22); }

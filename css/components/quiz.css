@@ -1,5 +1,7 @@
-/* "Who wrote it?" quiz, pure CSS: radios inside labels, :has() for state, counters for the score. */
-.quiz { counter-reset: score answered; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+/* "Who wrote it?" quiz: radios inside labels, :has() for state, CSS counters for the live score.
+   js/quiz.js only draws new rounds; all answer logic and styling stays here. */
+.quiz { counter-reset: score answered; display: grid; gap: 1.25rem; }
+.quiz__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
 .quiz__item { position: relative; display: grid; gap: 0.75rem; align-content: start; padding: 1.25rem; border-radius: 1.25rem; background: rgb(255 255 255 / 0.5); }
 .quiz__top { display: grid; grid-template-columns: 1fr 72px; gap: 0.75rem; align-items: start; }
 .quiz__book { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
@@ -22,9 +24,12 @@
 .quiz__item:has(.quiz__opt:not([data-ok]) input:checked) .quiz__verdict--ko { display: block; animation: quiz-pop 0.45s var(--ease-spring); }
 .quiz__verdict--ko { color: var(--sin); }
 
-.quiz__score { grid-column: 1 / -1; display: none; align-items: baseline; gap: 0.5rem; justify-self: center; padding: 0.6rem 1.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.quiz__score { display: none; align-items: baseline; gap: 0.5rem; justify-self: center; padding: 0.6rem 1.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .quiz:has(input:checked) .quiz__score { display: flex; }
 .quiz__score-n::before { content: counter(score); font: 900 1.8rem / 1 var(--font-display); }
 .quiz__score-of::before { content: counter(answered); }
+.quiz__footer { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.quiz__final { font: 700 1.15rem / 1.3 var(--font-display); color: var(--accent-dark); }
+.quiz__final:empty { display: none; }
 
 @keyframes quiz-pop { from { scale: 0.7; opacity: 0; } }

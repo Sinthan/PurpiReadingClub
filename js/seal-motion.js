@@ -1,5 +1,7 @@
 /* Seal motion: the octopus pupils follow the mouse (desktop) or the scroll (touch).
-   Progressive enhancement: without JS the logo simply stays at rest. */
+   Progressive enhancement: without JS the logo simply stays at rest.
+   Classic script (not a module) so it also runs when the page is opened from disk. */
+(function () {
 const seal = document.querySelector(".seal");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (seal && !reduceMotion) init(seal);
@@ -57,3 +59,4 @@ function init(el) {
     }, { passive: true });
   }
 }
+})();
