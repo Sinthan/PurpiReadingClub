@@ -2,10 +2,312 @@
   "format": "purpi-risposte",
   "version": 2,
   "reader": "agostino",
-  "exportedAt": null,
+  "exportedAt": "2026-12-06T22:11:57.205Z",
   "profile": {
-    "quiz": { "answers": {}, "rounds": {} },
-    "remix": { "events": {}, "saved": {} },
-    "answers": {}
+    "quiz": {
+      "answers": {
+        "mxcduh4hq8q8ra": {
+          "at": "2026-12-06T21:57:58.193Z",
+          "round": "mxcdu8vc-1",
+          "book": "piranesi",
+          "text": "Un libro di fantasy che non mi aspettavo.",
+          "correct": "pasquale",
+          "chosen": "pasquale",
+          "ok": true,
+          "self": false
+        },
+        "mxcdukaglesnmt": {
+          "at": "2026-12-06T21:58:02.296Z",
+          "round": "mxcdu8vc-1",
+          "book": "sottosuolo",
+          "text": "A tornare indietro non lo rileggerei mai.",
+          "correct": "domenico",
+          "chosen": "domenico",
+          "ok": true,
+          "self": false
+        },
+        "mxcduqlmo1l2qt": {
+          "at": "2026-12-06T21:58:10.474Z",
+          "round": "mxcdu8vc-1",
+          "book": "shylock",
+          "text": "Non ero razzista ma se Roth non parlava della situazione ebraica per 492 pagine forse rimanevo non razzista (tecnicamente bello però).",
+          "correct": "agostino",
+          "chosen": "agostino",
+          "ok": true,
+          "self": true
+        },
+        "mxcduu71d8rsl2": {
+          "at": "2026-12-06T21:58:15.133Z",
+          "round": "mxcdu8vc-1",
+          "book": "alchimista",
+          "text": "Bellissimo viaggio verso il senso della vita e",
+          "correct": "domenico",
+          "chosen": "domenico",
+          "ok": true,
+          "self": false
+        },
+        "mxcduvydzvihr1": {
+          "at": "2026-12-06T21:58:17.413Z",
+          "round": "mxcdu8vc-1",
+          "book": "norwegian",
+          "text": "Watanabe s'adda fa nu pesc man.",
+          "correct": "agostino",
+          "chosen": "agostino",
+          "ok": true,
+          "self": true
+        },
+        "mxcduybfe11v66": {
+          "at": "2026-12-06T21:58:20.475Z",
+          "round": "mxcdu8vc-1",
+          "book": "risposta",
+          "text": "Carino sto formato di libr…ok lore dump con annesso di episodi personali? im in",
+          "correct": "pasquale",
+          "chosen": "pasquale",
+          "ok": true,
+          "self": false
+        },
+        "mxcdv50qnyifu0": {
+          "at": "2026-12-06T21:58:29.162Z",
+          "round": "mxcdv0h7-2",
+          "book": "intermittenza",
+          "text": "Per me i becchini",
+          "correct": "domenico",
+          "chosen": "domenico",
+          "ok": true,
+          "self": false
+        },
+        "mxcdva73iue54b": {
+          "at": "2026-12-06T21:58:35.871Z",
+          "round": "mxcdv0h7-2",
+          "book": "zodiaco",
+          "text": "Quando sono arrivato a metà libro ho capito che seguire il flusso del libro e gustarmi il mistero doveva essere la mia scelta, quella giusta dall’inizio.",
+          "correct": "pasquale",
+          "chosen": "pasquale",
+          "ok": true,
+          "self": false
+        },
+        "mxcdvdejaduvw8": {
+          "at": "2026-12-06T21:58:40.027Z",
+          "round": "mxcdv0h7-2",
+          "book": "maestro",
+          "text": "Un mattone russo come dovrebbe mattonare, onestamente molto interessante e con trame pazze come piacciono a me, ma mi lascia solo l’amaro di un possibile miglior flow.",
+          "correct": "agostino",
+          "chosen": "agostino",
+          "ok": true,
+          "self": true
+        },
+        "mxcdvfqgbsf6la": {
+          "at": "2026-12-06T21:58:43.048Z",
+          "round": "mxcdv0h7-2",
+          "book": "shylock",
+          "text": "NAh…",
+          "correct": "domenico",
+          "chosen": "domenico",
+          "ok": true,
+          "self": false
+        },
+        "mxcdvj3svrroto": {
+          "at": "2026-12-06T21:58:47.416Z",
+          "round": "mxcdv0h7-2",
+          "book": "sottosuolo",
+          "text": "Una prima metà che vorrei dimenticare, ma comunque un’esperienza alienante in senso positivo.",
+          "correct": "agostino",
+          "chosen": "agostino",
+          "ok": true,
+          "self": true
+        },
+        "mxcdvl21lli601": {
+          "at": "2026-12-06T21:58:49.945Z",
+          "round": "mxcdv0h7-2",
+          "book": "norwegian",
+          "text": "Sturmtruppen best waifu.",
+          "correct": "pasquale",
+          "chosen": "pasquale",
+          "ok": true,
+          "self": false
+        }
+      },
+      "rounds": {
+        "mxcduybh94vjmv": {
+          "at": "2026-12-06T21:58:20.477Z",
+          "round": "mxcdu8vc-1",
+          "score": 6,
+          "total": 6
+        },
+        "mxcdvl23503996": {
+          "at": "2026-12-06T21:58:49.947Z",
+          "round": "mxcdv0h7-2",
+          "score": 6,
+          "total": 6
+        }
+      }
+    },
+    "remix": {
+      "events": {
+        "mxbtvfil5kzhpv": {
+          "at": "2026-12-06T09:17:34.138Z",
+          "type": "random"
+        },
+        "mxbtvfimwq8ojj": {
+          "at": "2026-12-06T09:17:34.138Z",
+          "type": "preset"
+        },
+        "mxbtvfimf1g8pg": {
+          "at": "2026-12-06T09:17:34.138Z",
+          "type": "preset"
+        },
+        "mxbtvfimut65su": {
+          "at": "2026-12-06T09:17:34.138Z",
+          "type": "preset"
+        }
+      },
+      "saved": {}
+    },
+    "answers": {
+      "quizzetone_best-pg-maschile": {
+        "at": "2026-12-06T22:00:35.521Z",
+        "value": [
+          "woland",
+          "charlie",
+          "inglese"
+        ]
+      },
+      "quizzetone_best-pg-femminile": {
+        "at": "2026-12-06T21:59:57.301Z",
+        "value": [
+          "morte",
+          "jinx",
+          "wendy"
+        ]
+      },
+      "quizzetone_miglior-cattivo": {
+        "at": "2026-12-06T22:01:18.870Z",
+        "value": [
+          "woland",
+          "tokiko",
+          "jack"
+        ]
+      },
+      "quizzetone_miglior-piantino": {
+        "at": "2026-12-06T22:01:46.462Z",
+        "value": [
+          "sottosuolo",
+          "azazello",
+          "morte"
+        ]
+      },
+      "quizzetone_a-cena": {
+        "at": "2026-12-06T22:02:44.767Z",
+        "value": [
+          "alchimista",
+          "woland",
+          "morte"
+        ]
+      },
+      "quizzetone_best-couple": {
+        "at": "2026-12-06T22:03:34.521Z",
+        "value": [
+          "morte-violoncellista",
+          "santiago-fatima",
+          "iris-evander"
+        ]
+      },
+      "quizzetone_best-pet": {
+        "at": "2026-12-06T22:03:54.790Z",
+        "value": [
+          "algernon",
+          "behemoth-gatto",
+          "siepi"
+        ]
+      },
+      "quizzetone_colpo-di-scena": {
+        "at": "2026-12-06T22:04:27.223Z",
+        "value": [
+          "naoko",
+          "tesoro",
+          "lettera"
+        ]
+      },
+      "quizzetone_scena-azione": {
+        "at": "2026-12-06T22:04:58.540Z",
+        "value": [
+          "varieta",
+          "vento",
+          "motoslitta"
+        ]
+      },
+      "quizzetone_finale": {
+        "at": "2026-12-06T22:05:34.668Z",
+        "value": [
+          "zodiaco",
+          "norwegian",
+          "alchimista"
+        ]
+      },
+      "quizzetone_best-landscape": {
+        "at": "2026-12-06T22:06:13.808Z",
+        "value": [
+          "casa",
+          "gerusalemme-roth",
+          "overlook"
+        ]
+      },
+      "quizzetone_copertina": {
+        "at": "2026-12-06T22:06:54.876Z",
+        "value": [
+          "shylock",
+          "senzanima",
+          "risposta"
+        ]
+      },
+      "quizzetone_old-but-gold": {
+        "at": "2026-12-06T22:07:25.793Z",
+        "value": [
+          "algernon",
+          "alchimista",
+          "shining"
+        ]
+      },
+      "quizzetone_da-regalare": {
+        "at": "2026-12-06T22:07:40.171Z",
+        "value": [
+          "algernon",
+          "risposta",
+          "zodiaco"
+        ]
+      },
+      "quizzetone_pg-peggiore": {
+        "at": "2026-12-06T22:08:36.615Z",
+        "value": [
+          "iris",
+          "roth",
+          "sottosuolo"
+        ]
+      },
+      "quizzetone_finale-peggiore": {
+        "at": "2026-12-06T22:09:05.303Z",
+        "value": [
+          "piranesi",
+          "senzanima",
+          "maestro"
+        ]
+      },
+      "quizzetone_piu-faticoso": {
+        "at": "2026-12-06T22:09:29.813Z",
+        "value": [
+          "shylock",
+          "senzanima",
+          "sottosuolo"
+        ]
+      },
+      "quizzetone_copertina-brutta": {
+        "at": "2026-12-06T22:09:49.881Z",
+        "value": [
+          "shining",
+          "maestro",
+          "sottosuolo"
+        ]
+      }
+    }
   }
 }
