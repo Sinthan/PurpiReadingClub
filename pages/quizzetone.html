@@ -13,13 +13,20 @@
   <link rel="stylesheet" href="../css/main.css">
 </head>
 <body class="page page--story">
+  <div class="tv-meter">
+    <div class="tv-meter__in">
+      <span class="tv-meter__label">Completamento</span>
+      <span class="tv-meter__bar" role="progressbar" aria-label="Domande votate" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" data-tv-bar><i></i></span>
+      <b class="tv-meter__count" data-tv-progress>0 / 16</b>
+    </div>
+  </div>
+
   <main class="wrap" data-tv data-costumes="../assets/img/costumes/">
     <section class="sheet panel reveal"><div class="sheet__paper panel__in panel__in--hero">
       <div class="tv-hero">
         <h1 class="rewind-mark rewind-mark--long">Quizzetone<span class="rewind-mark__year">2026</span></h1>
         <p class="tv-hero__kicker">Il quizzetone, non quello di Zambra</p>
-        <p class="lead">Il televoto di fine anno. Per ogni domanda scegli il tuo podio: oro 3 punti, argento 2, bronzo 1. La classifica del club somma i voti di tutti.</p>
-        <p class="tv-progress">Hai votato <b data-tv-progress>0 / 16</b> domande</p>
+        <p class="lead">Il televoto di fine anno. Apri una domanda e scegli il tuo podio: oro 3 punti, argento 2, bronzo 1. La classifica del club somma i voti di tutti.</p>
         <p class="player" data-player hidden></p>
       </div>
       <div class="octo" aria-hidden="true"><span class="octo__body"></span></div>
@@ -28,52 +35,66 @@
     <noscript><p class="panel__note">Per votare serve JavaScript.</p></noscript>
 
     <section class="sheet panel reveal" id="personaggi"><div class="sheet__paper panel__in">
-      <h2>I <em>personaggi</em></h2>
-      <div class="tv-list" data-tv-category="personaggi"><p data-tv-loading>Carico le domande…</p></div>
+      <details class="tv-cat" data-cat="personaggi">
+        <summary class="tv-cat__head"><h2>I <em>personaggi</em></h2><span class="tv-cat__count" data-cat-count></span><svg class="tv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="tv-list" data-tv-category="personaggi"><p data-tv-loading>Carico le domande…</p></div>
+      </details>
     </div></section>
 
     <section class="sheet panel reveal" id="coppie"><div class="sheet__paper panel__in">
-      <h2>Coppie e <em>animali</em></h2>
-      <div class="tv-list" data-tv-category="coppie"><p data-tv-loading>Carico le domande…</p></div>
+      <details class="tv-cat" data-cat="coppie">
+        <summary class="tv-cat__head"><h2>Coppie e <em>animali</em></h2><span class="tv-cat__count" data-cat-count></span><svg class="tv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="tv-list" data-tv-category="coppie"><p data-tv-loading>Carico le domande…</p></div>
+      </details>
     </div></section>
 
     <section class="sheet panel reveal" id="momenti"><div class="sheet__paper panel__in">
-      <h2>I <em>momenti</em></h2>
-      <div class="tv-list" data-tv-category="momenti"><p data-tv-loading>Carico le domande…</p></div>
+      <details class="tv-cat" data-cat="momenti">
+        <summary class="tv-cat__head"><h2>I <em>momenti</em></h2><span class="tv-cat__count" data-cat-count></span><svg class="tv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="tv-list" data-tv-category="momenti"><p data-tv-loading>Carico le domande…</p></div>
+      </details>
     </div></section>
 
     <section class="sheet panel reveal" id="luoghi"><div class="sheet__paper panel__in">
-      <h2>I <em>luoghi</em></h2>
-      <div class="tv-list" data-tv-category="luoghi"><p data-tv-loading>Carico le domande…</p></div>
+      <details class="tv-cat" data-cat="luoghi">
+        <summary class="tv-cat__head"><h2>I <em>luoghi</em></h2><span class="tv-cat__count" data-cat-count></span><svg class="tv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="tv-list" data-tv-category="luoghi"><p data-tv-loading>Carico le domande…</p></div>
+      </details>
     </div></section>
 
     <section class="sheet panel reveal" id="libri"><div class="sheet__paper panel__in">
-      <h2>I <em>libri</em></h2>
-      <div class="tv-list" data-tv-category="libri"><p data-tv-loading>Carico le domande…</p></div>
+      <details class="tv-cat" data-cat="libri">
+        <summary class="tv-cat__head"><h2>I <em>libri</em></h2><span class="tv-cat__count" data-cat-count></span><svg class="tv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="tv-list" data-tv-category="libri"><p data-tv-loading>Carico le domande…</p></div>
+      </details>
     </div></section>
 
     <section class="sheet panel reveal" id="ribasso"><div class="sheet__paper panel__in">
-      <h2>Gara al <em>ribasso</em></h2>
-      <p class="panel__note">Bonus, per chi se la sente.</p>
-      <div class="tv-list" data-tv-category="ribasso"><p data-tv-loading>Carico le domande…</p></div>
+      <details class="tv-cat" data-cat="ribasso">
+        <summary class="tv-cat__head"><h2>Gara al <em>ribasso</em></h2><span class="tv-cat__count" data-cat-count></span><svg class="tv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <p class="panel__note">Bonus, per chi se la sente.</p>
+        <div class="tv-list" data-tv-category="ribasso"><p data-tv-loading>Carico le domande…</p></div>
+      </details>
     </div></section>
   </main>
 
   <template id="tv-q-tpl">
-    <article class="tv-q">
-      <header class="tv-q__head">
-        <p class="tv-q__madeup" data-madeup hidden>Proposta del polpo</p>
-        <h3 data-title></h3>
+    <details class="tv-q">
+      <summary class="tv-q__sum">
+        <span class="tv-q__titles"><span class="tv-q__madeup" data-madeup hidden>Proposta del polpo</span><h3 data-title></h3></span>
+        <span class="tv-q__state" data-state>Da votare</span><svg class="tv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="tv-q__body">
         <p class="tv-q__hint" data-hint hidden></p>
-      </header>
-      <div class="tv-opts" role="group" data-opts></div>
-      <p class="tv-q__mine" data-mine aria-live="polite"></p>
-      <details class="tv-res">
-        <summary>Classifica del club</summary>
-        <ol class="tv-res__list" data-results></ol>
-        <p class="tv-res__who" data-voters></p>
-      </details>
-    </article>
+        <div class="tv-opts" role="group" data-opts></div>
+        <p class="tv-q__mine" data-mine aria-live="polite"></p>
+        <details class="tv-res">
+          <summary>Classifica del club</summary>
+          <ol class="tv-res__list" data-results></ol>
+          <p class="tv-res__who" data-voters></p>
+        </details>
+      </div>
+    </details>
   </template>
 
   <nav class="pager" aria-label="Schermate">

@@ -1,10 +1,32 @@
 /* Televote ("Il quizzetone"): podium picks per question + club ranking. js/quizzetone.js fills it. */
-.tv-list { display: grid; gap: 1.25rem; }
-.tv-q { display: grid; gap: 0.8rem; padding: clamp(1rem, 3vw, 1.4rem); border-radius: 1.25rem; background: rgb(255 255 255 / 0.55); }
-.tv-q__head h3 { font: 900 clamp(1.3rem, 3vw, 1.8rem) / 1.1 var(--font-display); letter-spacing: -0.01em; }
-.tv-q__hint { margin-top: 0.25rem; font-size: 0.9rem; color: var(--ink-soft); }
+/* Category: collapsible panel header */
+.tv-cat > summary { list-style: none; }
+.tv-cat > summary::-webkit-details-marker, .tv-q > summary::-webkit-details-marker, .tv-res > summary::-webkit-details-marker { display: none; }
+.tv-cat__head { display: flex; align-items: center; gap: 0.75rem; min-height: 52px; cursor: pointer; }
+.tv-cat__head h2 { flex: 1; min-width: 0; }
+.tv-cat__count { flex: none; padding: 0.2rem 0.7rem; border-radius: 999px; background: rgb(255 255 255 / 0.7); font-weight: 700; font-size: 0.9rem; color: var(--accent-dark); }
+.tv-cat.is-done .tv-cat__count { background: var(--accent); color: var(--on-accent); }
+.tv-cat.is-done .tv-cat__count::after { content: " ✓"; }
+.tv-chev { flex: none; width: 26px; height: 26px; color: var(--accent); transition: rotate 0.25s var(--ease-out); }
+details[open] > summary > .tv-chev { rotate: 180deg; }
+.tv-cat__head:focus-visible, .tv-q__sum:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 0.75rem; }
+.tv-cat > .panel__note { margin-top: 0.25rem; }
+.tv-cat > .tv-list { margin-top: 1rem; }
+
+/* Question: collapsible card */
+.tv-list { display: grid; gap: 0.75rem; }
+.tv-q { border-radius: 1.25rem; background: rgb(255 255 255 / 0.55); scroll-margin-top: 4rem; }
+.tv-q[open] { background: rgb(255 255 255 / 0.7); box-shadow: 0 6px 14px rgb(60 40 10 / 0.12); }
+.tv-q__sum { display: flex; align-items: center; gap: 0.6rem; min-height: 56px; padding: 0.7rem 1rem; list-style: none; cursor: pointer; }
+.tv-q__titles { flex: 1; min-width: 0; }
+.tv-q__sum h3 { font: 900 clamp(1.1rem, 2.6vw, 1.45rem) / 1.15 var(--font-display); letter-spacing: -0.01em; overflow-wrap: break-word; }
+.tv-q__state { flex: none; padding: 0.2rem 0.65rem; border-radius: 999px; background: rgb(46 43 69 / 0.08); font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.tv-q.is-voted .tv-q__state { background: var(--medal-gold-soft); color: var(--ink); }
+.tv-q.is-full .tv-q__state::after { content: " ✓"; }
+.tv-q__body { display: grid; gap: 0.8rem; padding: 0 clamp(1rem, 3vw, 1.4rem) clamp(1rem, 3vw, 1.4rem); }
+.tv-q__hint { font-size: 0.9rem; color: var(--ink-soft); }
 .tv-q__hint[hidden], .tv-q__madeup[hidden] { display: none; }
-.tv-q__madeup { display: inline-block; margin-bottom: 0.35rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--lavender); color: var(--accent-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.tv-q__madeup { display: inline-block; margin-bottom: 0.25rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--lavender); color: var(--accent-dark); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 
 .tv-opts { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .tv-opts--grouped { display: grid; gap: 0.6rem; }
@@ -28,10 +50,11 @@
 .tv-opt[data-rank="2"] .tv-opt__medal { background: var(--medal-silver); }
 .tv-opt[data-rank="3"] .tv-opt__medal { background: var(--medal-bronze); }
 .tv-q.is-full .tv-opt[aria-pressed="false"] { opacity: 0.5; }
-.tv-q.is-nudge { animation: tv-nudge 0.4s ease-in-out; }
+.tv-q.is-nudge .tv-q__body { animation: tv-nudge 0.4s ease-in-out; }
 .tv-q__mine { font-size: 0.88rem; font-weight: 700; color: var(--accent-dark); }
 
 .tv-res { padding-top: 0.4rem; border-top: 2px dashed rgb(46 43 69 / 0.2); }
+.tv-res > summary { list-style: none; }
 .tv-res summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent-dark); cursor: pointer; }
 .tv-res__list { list-style: none; display: grid; gap: 0.4rem; margin: 0.3rem 0 0; padding: 0; }
 .tv-res__item { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.6rem; padding: 0.45rem 0.75rem; border-radius: 0.8rem; background: rgb(255 255 255 / 0.65); }

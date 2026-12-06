@@ -33,4 +33,4 @@
 @keyframes rewind-in {
   from { opacity: 0; letter-spacing: 0.1em; filter: blur(10px); transform: translateX(70px) skewX(-16deg) rotate(-2.5deg); }
 }
-.rewind-mark--long { font-size: clamp(2.4rem, 9.5vw, 7.5rem); }
+.rewind-mark--long { font-size: clamp(2.1rem, 9.5vw, 6.4rem); }

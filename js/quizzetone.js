@@ -1,4 +1,5 @@
-/* "Il quizzetone": televote. Each reader builds a podium per question (gold 3 pt, silver 2, bronze 1),
+/* "Il quizzetone": televote. Categories and questions are collapsible (<details>); a full podium
+   closes the question and opens the next one still to vote; a sticky bar shows completion. Each reader builds a podium per question (gold 3 pt, silver 2, bronze 1),
    saved with PURPI.profile.answer("quizzetone_<id>", [ids]). The club ranking sums everyone's points
    (exported files in data/ + this browser). Options come from PURPI.library via each question's filter. */
 (function () {
@@ -18,6 +19,7 @@
   const questions = P.quizzetone.questions;
   const tpl = document.getElementById("tv-q-tpl");
   const progress = document.querySelector("[data-tv-progress]");
+  const bar = document.querySelector("[data-tv-bar]");
 
   /* Options for a question: the list it draws from, filtered, in reading order. */
   function optionsFor(q) {
@@ -60,6 +62,11 @@
     const node = tpl.content.firstElementChild.cloneNode(true);
     node.id = `tv-${q.id}`;
     node.dataset.q = q.id;
+    node.name = `tv-${q.category}`; /* one open question per category (native where supported) */
+    node.addEventListener("toggle", () => {
+      if (!node.open) return;
+      node.parentElement.querySelectorAll(":scope > details.tv-q[open]").forEach((d) => d !== node && (d.open = false));
+    });
     node.querySelector("[data-title]").textContent = q.title;
     const hint = node.querySelector("[data-hint]");
     hint.textContent = q.hint || "";
@@ -121,6 +128,9 @@
       ? `Il tuo podio: ${mine.map((id, i) => `${i + 1}° ${options[qid].find((o) => o.id === id).name}`).join(" · ")}`
       : "Nessun voto ancora.";
     card.classList.toggle("is-full", mine.length === POINTS.length);
+    const state = card.querySelector("[data-state]");
+    state.textContent = mine.length ? `${mine.length} su ${POINTS.length}` : "Da votare";
+    card.classList.toggle("is-voted", mine.length > 0);
   }
 
   function toggle(qid, id) {
@@ -139,11 +149,44 @@
     paintPicks(qid);
     paintProgress();
     refreshResults();
+    if (mine.length === POINTS.length) {
+      clearTimeout(advanceTimer);
+      advanceTimer = setTimeout(() => advanceFrom(qid), 700);
+    }
+  }
+
+  /* Opens the next question with no votes (same category first, then the next ones). */
+  let advanceTimer = 0;
+  function advanceFrom(qid) {
+    const from = questions.findIndex((q) => q.id === qid);
+    const next = questions.slice(from + 1).find((q) => !picks[q.id].length);
+    document.getElementById(`tv-${qid}`).open = false;
+    if (next) openQuestion(next, true);
+  }
+
+  function openQuestion(q, scroll) {
+    const card = document.getElementById(`tv-${q.id}`);
+    const cat = card.closest("details.tv-cat");
+    document.querySelectorAll("details.tv-cat[open]").forEach((d) => d !== cat && (d.open = false));
+    cat.open = true;
+    card.open = true;
+    if (scroll) card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function paintProgress() {
     const done = questions.filter((q) => picks[q.id].length).length;
-    if (progress) progress.textContent = `${done} / ${questions.length}`;
+    if (progress) progress.textContent = done === questions.length ? "Completato!" : `${done} / ${questions.length}`;
+    if (bar) {
+      bar.setAttribute("aria-valuenow", String(done));
+      bar.style.setProperty("--done", done / questions.length);
+    }
+    document.querySelectorAll("details.tv-cat").forEach((cat) => {
+      const mine = questions.filter((q) => q.category === cat.dataset.cat);
+      const voted = mine.filter((q) => picks[q.id].length).length;
+      const out = cat.querySelector("[data-cat-count]");
+      out.textContent = `${voted}/${mine.length}`;
+      cat.classList.toggle("is-done", voted === mine.length);
+    });
   }
 
   /* ----- club ranking ----- */
@@ -217,6 +260,16 @@
   });
   document.querySelectorAll("[data-tv-loading]").forEach((el) => el.remove());
 
+  /* Opening a category also opens its first question still to vote. */
+  document.querySelectorAll("details.tv-cat").forEach((cat) => {
+    cat.addEventListener("toggle", () => {
+      if (!cat.open || cat.querySelector("details.tv-q[open]")) return;
+      const mine = questions.filter((q) => q.category === cat.dataset.cat);
+      const first = mine.find((q) => !picks[q.id].length) || mine[0];
+      if (first) document.getElementById(`tv-${first.id}`).open = true;
+    });
+  });
+
   (async () => {
     const me = P.profile.current();
     everyone = await P.profile.loadAll();
@@ -230,5 +283,6 @@
       paintResults(q.id);
     });
     paintProgress();
+    openQuestion(questions.find((q) => !picks[q.id].length) || questions[0], false);
   })();
 })();

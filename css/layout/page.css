@@ -1,9 +1,10 @@
 /* Page shell: aged-paper background and header. */
-html { overflow-x: hidden; } /* tilted sheets and splats never cause sideways scrolling (iOS too) */
+/* Tilted sheets, splats and entrance animations never cause sideways scrolling. Set on the root
+   only (it applies to the viewport): the body must stay visible, or position: sticky stops working. */
+html { overflow-x: hidden; }
 .page {
   position: relative;
   min-height: 100svh;
-  overflow-x: hidden;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background:
     radial-gradient(circle at 12% 18%, rgb(150 110 50 / 0.2), transparent 38%),

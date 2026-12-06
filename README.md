@@ -1,12 +1,13 @@
 # Purpi Reading Club — Rewind
 
 Static site (HTML + CSS + one small JS module, no build step). Deploy as-is on GitHub Pages.
-Screens, in order: `index.html` → `pages/rewind.html` → `pages/recensioni.html` → `pages/quizzetone.html` (prev/next buttons, no navbar).
+Screens, in order: `index.html` → `pages/rewind.html` → `pages/infodump.html` → `pages/recensioni.html` → `pages/quizzetone.html` (prev/next buttons, no navbar).
 
 ```
 index.html                 landing
 pages/
   rewind.html              numbers, readers, insights, timeline, ranking
+  infodump.html            book trivia: pages, us vs Goodreads, years, author map, screen, one fact per book
   recensioni.html          quotes, quiz, remix, stats on reviews, "Caso da analizzare"
   quizzetone.html          "Il quizzetone, non quello di Zambra": televote with club rankings
 assets/img/
@@ -17,6 +18,7 @@ assets/img/
   members/<name>.jpg       reader photos
   caso/<name>.jpg          La senzanima "reviews" (pictures from the club PDF)
   splat.svg
+  world.svg                world map for the info dump (Natural Earth 1:110m, public domain)
 data/
   risposte-<reader>.json   exported answers, one file per reader (upload replaces it)
 css/
@@ -25,7 +27,7 @@ css/
   layout/                  page shell, panels
   components/              paper, ink, reveal, reader, rewind-mark, button, pager, seal,
                            octo, stamp, stats, quote, quiz, remix, case-file, action, profile, televote
-  pages/                   landing, rewind, reviews, quizzetone (page-only rules)
+  pages/                   landing, rewind, infodump, reviews, quizzetone (page-only rules)
 js/                        classic scripts (no modules), so pages also work opened from disk
   paper.js                 every page: random paper material, colour and torn edge per sheet
   seal-motion.js           landing: pupils follow mouse (desktop) / scroll (touch)
