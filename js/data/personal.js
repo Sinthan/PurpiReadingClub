@@ -6,7 +6,6 @@ window.PURPI = Object.assign(window.PURPI || {}, {
     readers: {
       "agostino": {
             "name": "Agostino",
-            "number": "001",
             "nickname": "Il Nemico Giurato di Kubrick",
             "quote": "Watanabe s'adda fa nu pesc man.",
             "photo": "../assets/img/members/agostino.jpg",
@@ -31,7 +30,6 @@ window.PURPI = Object.assign(window.PURPI || {}, {
       },
       "domenico": {
             "name": "Domenico",
-            "number": "002",
             "nickname": "L’Immacolato",
             "quote": "NAh…",
             "photo": "../assets/img/members/domenico.jpg",
@@ -56,7 +54,6 @@ window.PURPI = Object.assign(window.PURPI || {}, {
       },
       "pasquale": {
             "name": "Pasquale",
-            "number": "003",
             "nickname": "Lo Stand User",
             "quote": "Sturmtruppen best waifu.",
             "photo": "../assets/img/members/pasquale.jpg",

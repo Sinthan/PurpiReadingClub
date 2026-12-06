@@ -1,5 +1,6 @@
 /* Reader profiles, no login and no server.
-   - "Chi sei?" and every answer are saved in this browser (localStorage).
+   - "Chi sei?" and every answer are saved in this browser (localStorage). The choice is final:
+     one reader per browser, changeable only by clearing the site's data.
    - Each reader can export a file (risposte-<reader>.json); uploaded to data/ in the repo,
      it lets everyone see everyone's answers. Pages read: repo file + this browser, merged.
 
@@ -164,12 +165,18 @@
       const id = load().current;
       return isReader(id) ? id : null;
     },
-    /* Opens a reader's profile on this browser; null = play without a profile. Saved data is kept. */
+    /* True once a reader is chosen: the choice is final on this browser. */
+    locked() {
+      return this.current() !== null;
+    },
+    /* Opens a reader's profile on this browser. One reader per browser: once chosen it cannot be
+       changed from the site (only by clearing the site's data). Returns false if refused. */
     select(id) {
-      if (id && !isReader(id)) return false;
+      if (!isReader(id)) return false;
       const state = load();
-      state.current = id || null;
-      if (id) state.profiles[id] = normalize(state.profiles[id]);
+      if (isReader(state.current)) return state.current === id;
+      state.current = id;
+      state.profiles[id] = normalize(state.profiles[id]);
       return store(state);
     },
     /* Appends to one of the lists (quiz/answers, quiz/rounds, remix/events, remix/saved). */

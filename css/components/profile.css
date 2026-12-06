@@ -9,10 +9,10 @@
 .whoami__opt:has(input:checked) { background: var(--c-strong); color: var(--c-on); box-shadow: 0 4px 0 rgb(60 40 10 / 0.2); }
 .whoami__opt:has(input:checked)::after { content: "✓"; }
 .whoami__opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.whoami:has(input:checked) .whoami__opt:not(:has(input:checked)) { opacity: 0.55; }
+.whoami__opt[hidden] { display: none; }
+.whoami__opt:has(input:disabled) { cursor: default; }
+.whoami__opt:has(input:disabled):hover { transform: none; }
 .whoami__status { max-width: 30em; font-size: 0.9rem; color: var(--ink-soft); }
-.whoami__leave { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 0.85rem var(--font-body); text-decoration: underline; cursor: pointer; }
-.whoami__leave[hidden] { display: none; }
 
 .player { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4rem 0.75rem; width: fit-content; max-width: 100%; padding: 0.45rem 0.9rem 0.45rem 0.45rem; border-radius: 1rem; background: var(--c-soft, rgb(255 255 255 / 0.55)); font-size: 0.88rem; line-height: 1.35; color: var(--ink); --avatar: 32px; }
 .player[hidden] { display: none; }
@@ -28,5 +28,5 @@
 .whoami__export { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 1rem; border: 2px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent-dark); font: 700 0.9rem var(--font-body); cursor: pointer; }
 .whoami__export svg { width: 18px; height: 18px; }
 .whoami__export:hover { background: var(--lavender); }
-.whoami__export:focus-visible, .whoami__leave:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.whoami__export:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .whoami__export[hidden] { display: none; }

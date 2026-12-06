@@ -1,37 +1,55 @@
-/* "La tua pagina": shows the chosen reader's article and draws the shareable card (1080x1350 PNG).
-   The reader comes from the URL hash (#domenico), else from "Chi sei?" (PURPI.profile), else the picker.
-   The card is drawn on a canvas with the site fonts, logo and the reader's photo. */
+/* "La tua pagina": shows only this browser's reader and draws the shareable card (1080x1350 PNG).
+   One reader per browser: the reader comes from "Chi sei?" (PURPI.profile); if none is chosen yet,
+   the picker here makes the same final choice. The card number is a random 3-digit code kept
+   in this browser. */
 (function () {
   "use strict";
   var P = window.PURPI || {};
   var data = P.personal;
   if (!data) return;
 
+  var chooser = document.querySelector("[data-me-chooser]");
   var picks = document.querySelectorAll("[data-me-pick]");
   var hint = document.querySelector("[data-me-hint]");
   var css = getComputedStyle(document.documentElement);
   var token = function (name) { return css.getPropertyValue(name).trim(); };
+  var profile = P.profile && P.profile.available && P.profile.available() ? P.profile : null;
   var drawn = {};
 
   function isReader(id) { return Object.prototype.hasOwnProperty.call(data.readers, id); }
 
-  function show(id, fromUser) {
+  // Random 3-digit code, created once and kept in this browser (new on each visit if storage is blocked).
+  var CODE_KEY = "purpi.card.code.v1";
+  var code = null;
+  try { code = localStorage.getItem(CODE_KEY); } catch (err) { code = null; }
+  if (!/^\d{3}$/.test(code || "")) {
+    code = String(Math.floor(Math.random() * 1000)).padStart(3, "0");
+    try { localStorage.setItem(CODE_KEY, code); } catch (err) { /* private mode */ }
+  }
+  document.querySelectorAll("[data-me-code]").forEach(function (el) { el.textContent = "n. " + code; });
+
+  function show(id) {
     if (!isReader(id)) return;
-    document.querySelectorAll("[data-me]").forEach(function (el) { el.hidden = el.getAttribute("data-me") !== id; });
-    picks.forEach(function (input) { input.checked = input.value === id; });
-    if (hint) hint.hidden = true;
-    if (fromUser && history.replaceState) history.replaceState(null, "", "#" + id);
+    document.querySelectorAll("[data-me]").forEach(function (el) {
+      if (el.getAttribute("data-me") === id) el.hidden = false; else el.remove(); // one reader per browser
+    });
+    if (chooser) chooser.remove();
     if (!drawn[id]) drawn[id] = drawCard(id);
   }
 
-  picks.forEach(function (input) {
-    input.addEventListener("change", function () { show(input.value, true); });
-  });
-  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
-
-  var fromHash = location.hash.slice(1);
-  var fromProfile = P.profile && P.profile.available && P.profile.available() ? P.profile.current() : null;
-  show(isReader(fromHash) ? fromHash : fromProfile);
+  if (!profile) {
+    picks.forEach(function (input) { input.disabled = true; });
+    if (hint) hint.textContent = "Questo browser non salva la scelta, quindi la pagina personale non si può aprire.";
+  } else if (profile.current()) {
+    show(profile.current());
+  } else {
+    picks.forEach(function (input) {
+      input.addEventListener("change", function () {
+        if (profile.select(input.value)) show(input.value);
+        else if (hint) hint.textContent = "Non riesco a salvare la scelta su questo browser.";
+      });
+    });
+  }
 
   /* ------------------------------------------------------------------ card */
   var W = 1080, H = 1350;
@@ -124,7 +142,7 @@
     ctx.translate(px + 150, py + 120); ctx.rotate(-0.18);
     roundRect(ctx, -86, -34, 172, 68, 34); ctx.fillStyle = accentDark; ctx.fill();
     ctx.fillStyle = token("--on-accent"); ctx.font = "700 30px " + body; ctx.textAlign = "center";
-    ctx.fillText("N. " + r.number, 0, 11);
+    ctx.fillText("N. " + code, 0, 11);
     ctx.restore();
 
     // Name and nickname.

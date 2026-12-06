@@ -14,23 +14,23 @@
 </head>
 <body class="page page--story">
   <main class="wrap">
-    <section class="sheet panel reveal"><div class="sheet__paper panel__in me-intro">
+    <section class="sheet panel reveal" data-me-chooser><div class="sheet__paper panel__in me-intro">
       <h1 class="me-intro__title">La tua <em>pagina</em></h1>
-      <p class="lead">Il tuo anno nel club, i consigli per la prossima proposta e la tessera da condividere.</p>
+      <p class="lead">Il tuo anno nel club, i consigli di lettura e la tessera da condividere.</p>
       <fieldset class="me-switch">
         <legend>Di chi è la pagina?</legend>
         <label class="me-chip is-agostino"><input type="radio" name="me" value="agostino" data-me-pick><img class="avatar" src="../assets/img/members/agostino.jpg" alt="" width="64" height="64">Agostino</label>
         <label class="me-chip is-domenico"><input type="radio" name="me" value="domenico" data-me-pick><img class="avatar" src="../assets/img/members/domenico.jpg" alt="" width="64" height="64">Domenico</label>
         <label class="me-chip is-pasquale"><input type="radio" name="me" value="pasquale" data-me-pick><img class="avatar" src="../assets/img/members/pasquale.jpg" alt="" width="64" height="64">Pasquale</label>
       </fieldset>
-      <p class="me-note" data-me-hint>Se hai già scelto in «Chi sei?» ti apriamo la tua.</p>
+      <p class="me-note" data-me-hint>Scegli bene: su questo browser la scelta è definitiva, come in «Chi sei?».</p>
     </div></section>
 
     <article class="me is-agostino" data-me="agostino" hidden>
       <section class="sheet panel reveal"><div class="sheet__paper panel__in me-hero">
         <img class="me-hero__photo" src="../assets/img/members/agostino.jpg" alt="Agostino" width="180" height="180">
         <div>
-          <p class="me-hero__kicker">Socio fondatore n. 001 · dal 2026</p>
+          <p class="me-hero__kicker">Socio fondatore <span data-me-code></span> · dal 2026</p>
           <h2 class="me-hero__name">Agostino</h2>
           <p class="me-hero__nick">detto <b>Il Nemico Giurato di Kubrick</b></p>
           <p class="me-hero__why">Nella review di Shining voleva capire «come mai quel fesso di Kubrick ha fatto certe scelte».</p>
@@ -71,17 +71,19 @@
       <section class="sheet panel reveal"><div class="sheet__paper panel__in">
         <h2>Cosa leggere <em>adesso</em></h2>
         <div class="me-tips">
-          <article class="me-tip is-agostino">
-            <p class="me-tip__kind">Dalla tua lista</p>
-            <h3>Ubik</h3>
-            <p class="me-tip__author">Philip K. Dick · circa 250 pagine (Mondadori)</p>
-            <p>Il libro più votato dell’anno è una tua proposta di fantascienza: Fiori per Algernon, 5. Ubik è fantascienza pura, del 1969, ed è entrato nella lista di Time dei 100 migliori romanzi dal 1923.</p>
-          </article>
           <article class="me-tip is-domenico">
             <p class="me-tip__kind">Dalla lista di Domenico</p>
             <h3>Mattatoio n. 5</h3>
             <p class="me-tip__author">Kurt Vonnegut · 196 pagine (Feltrinelli)</p>
             <p>Dell’Intermittenza hai «adorato lo stile satirico». Vonnegut racconta il bombardamento di Dresda con una satira che sconfina nella fantascienza.</p>
+          </article>
+          <article class="me-picks">
+            <p class="me-tip__kind">Tre libri per te, partendo dalla tua lista</p>
+            <ol>
+              <li><h4>Annientamento <span>Jeff VanderMeer, 2014</span></h4><p>Quattro donne entrano nell’Area X, una zona chiusa da decenni dove la natura si è ripresa tutto. Sono la dodicesima spedizione.</p><p class="me-picks__like">Se ti piace Ubik, Il terzo poliziotto</p></li>
+              <li><h4>Solaris <span>Stanisław Lem, 1961</span></h4><p>Lo psicologo Kris Kelvin arriva su una stazione sopra un pianeta coperto da un oceano vivo, e ci ritrova la moglie morta.</p><p class="me-picks__like">Se ti piace Ubik</p></li>
+              <li><h4>Non lasciarmi <span>Kazuo Ishiguro, 2005</span></h4><p>Kathy, Ruth e Tommy crescono a Hailsham, un collegio nella campagna inglese che nasconde il motivo per cui esistono.</p><p class="me-picks__like">Se ti piace Audition, La vita invisibile di Addie LaRue</p></li>
+            </ol>
           </article>
         </div>
         <h3 class="me-sub">La tua lista</h3>
@@ -110,7 +112,7 @@
       <section class="sheet panel reveal"><div class="sheet__paper panel__in me-hero">
         <img class="me-hero__photo" src="../assets/img/members/domenico.jpg" alt="Domenico" width="180" height="180">
         <div>
-          <p class="me-hero__kicker">Socio fondatore n. 002 · dal 2026</p>
+          <p class="me-hero__kicker">Socio fondatore <span data-me-code></span> · dal 2026</p>
           <h2 class="me-hero__name">Domenico</h2>
           <p class="me-hero__nick">detto <b>L’Immacolato</b></p>
           <p class="me-hero__why">Tra i suoi quattro libri, zero Peccati Capitali: l’unico del club.</p>
@@ -151,17 +153,19 @@
       <section class="sheet panel reveal"><div class="sheet__paper panel__in">
         <h2>Cosa leggere <em>adesso</em></h2>
         <div class="me-tips">
-          <article class="me-tip is-domenico">
-            <p class="me-tip__kind">Dalla tua lista</p>
-            <h3>Il giovane Holden</h3>
-            <p class="me-tip__author">J. D. Salinger · 248 pagine (Einaudi)</p>
-            <p>Di Norwegian Wood, una tua proposta, hai scritto «7.5/10 would read again». Il Daily Telegraph l’ha chiamato il Giovane Holden del Giappone.</p>
-          </article>
           <article class="me-tip is-pasquale">
             <p class="me-tip__kind">Dalla lista di Pasquale</p>
             <h3>L’insostenibile leggerezza dell’essere</h3>
             <p class="me-tip__author">Milan Kundera · 318 pagine (Adelphi)</p>
             <p>Del Maestro e Margherita hai salvato la parte su Margherita, «di una bellezza unica». Kundera racconta un amore nella Praga del 1968.</p>
+          </article>
+          <article class="me-picks">
+            <p class="me-tip__kind">Tre libri per te, partendo dalla tua lista</p>
+            <ol>
+              <li><h4>Comma 22 <span>Joseph Heller, 1961</span></h4><p>Il bombardiere Yossarian vuole smettere di volare, ma una regola assurda gli impedisce di farsi congedare per pazzia.</p><p class="me-picks__like">Se ti piace Mattatoio n. 5</p></li>
+              <li><h4>Il silenzio degli innocenti <span>Thomas Harris, 1988</span></h4><p>L’allieva dell’FBI Clarice Starling chiede aiuto a Hannibal Lecter per prendere un serial killer.</p><p class="me-picks__like">Se ti piace Il suggeritore</p></li>
+              <li><h4>Uomini e topi <span>John Steinbeck, 1937</span></h4><p>George e Lennie, braccianti nella California della Grande Depressione, sognano una fattoria tutta loro.</p><p class="me-picks__like">Se ti piace Il buio oltre la siepe, Il giovane Holden</p></li>
+            </ol>
           </article>
         </div>
         <h3 class="me-sub">La tua lista</h3>
@@ -190,7 +194,7 @@
       <section class="sheet panel reveal"><div class="sheet__paper panel__in me-hero">
         <img class="me-hero__photo" src="../assets/img/members/pasquale.jpg" alt="Pasquale" width="180" height="180">
         <div>
-          <p class="me-hero__kicker">Socio fondatore n. 003 · dal 2026</p>
+          <p class="me-hero__kicker">Socio fondatore <span data-me-code></span> · dal 2026</p>
           <h2 class="me-hero__name">Pasquale</h2>
           <p class="me-hero__nick">detto <b>Lo Stand User</b></p>
           <p class="me-hero__why">Le sue review citano Stardust Crusaders, Sailor Moon e le Sturmtruppen.</p>
@@ -231,17 +235,19 @@
       <section class="sheet panel reveal"><div class="sheet__paper panel__in">
         <h2>Cosa leggere <em>adesso</em></h2>
         <div class="me-tips">
-          <article class="me-tip is-pasquale">
-            <p class="me-tip__kind">Dalla tua lista</p>
-            <h3>La breve favolosa vita di Oscar Wao</h3>
-            <p class="me-tip__author">Junot Díaz · 335 pagine (edizione inglese)</p>
-            <p>Nelle tue review passi da JoJo a Sailor Moon. Oscar è un nerd di fantascienza, e il libro ha vinto il Pulitzer 2008.</p>
-          </article>
           <article class="me-tip is-agostino">
             <p class="me-tip__kind">Dalla lista di Agostino</p>
             <h3>Il terzo poliziotto</h3>
             <p class="me-tip__author">Flann O’Brien · 212 pagine (edizione inglese)</p>
             <p>Hai chiamato l’Intermittenza «atipico e strampalato». O’Brien scrisse questo romanzo assurdo nel 1939-40, ma uscì solo nel 1967, dopo la sua morte.</p>
+          </article>
+          <article class="me-picks">
+            <p class="me-tip__kind">Tre libri per te, partendo dalla tua lista</p>
+            <ol>
+              <li><h4>L’atlante delle nuvole <span>David Mitchell, 2004</span></h4><p>Sei storie, dall’Ottocento a un futuro dopo la fine del mondo, incastrate una dentro l’altra.</p><p class="me-picks__like">Se ti piace Storia di due anime</p></li>
+              <li><h4>Cent’anni di solitudine <span>Gabriel García Márquez, 1967</span></h4><p>Sette generazioni della famiglia Buendía a Macondo, il paese immaginario che hanno fondato.</p><p class="me-picks__like">Se ti piace La breve favolosa vita di Oscar Wao</p></li>
+              <li><h4>La versione di Barney <span>Mordecai Richler, 1997</span></h4><p>A 67 anni Barney Panofsky scrive la sua vita per difendersi dall’accusa di aver ucciso il suo migliore amico.</p><p class="me-picks__like">Se ti piace Zia Mame</p></li>
+            </ol>
           </article>
         </div>
         <h3 class="me-sub">La tua lista</h3>

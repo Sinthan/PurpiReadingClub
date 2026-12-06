@@ -58,7 +58,8 @@ BEM-style class names; JS only for behaviour (pages still work without it). All 
 
 ## Reader profiles
 
-No accounts, no server. The landing asks "Chi sei?" (remembered per browser); every quiz answer,
+No accounts, no server. The landing asks "Chi sei?" once: the choice is final on that browser (one
+reader per browser; "La tua pagina" shows only that reader). Every quiz answer,
 quiz round, remix and future question/vote is saved in that browser.
 To share them, each reader taps "Esporta le mie risposte" on the landing: it produces
 `risposte-<reader>.json`. Upload it to `data/` in this repo (replacing the old one) and the site
@@ -71,7 +72,8 @@ pages read with `PURPI.profile.load(id)` / `loadAll()`.
 ### Reset
 
 - Everyone: replace the three files in `data/` with the empty ones (git history has them).
-- One device: clear the site's data in the browser ("Chi sei?" and the local copy).
+- One device: clear the site's data in the browser. It is the only way to change "Chi sei?" there,
+  and it also deletes the local copy of the answers (export them first).
 
 ## Il quizzetone
 

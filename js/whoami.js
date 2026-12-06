@@ -1,5 +1,6 @@
-/* Landing: "Chi sei?" identity picker. Opens the reader's profile, shows what is saved so far
-   (repo file + this browser) and exports risposte-<reader>.json to upload in data/.
+/* Landing: "Chi sei?" identity picker. The choice is final on this browser: afterwards only the
+   chosen reader is shown. Shows what is saved so far (repo file + this browser) and exports
+   risposte-<reader>.json to upload in data/.
    Hidden without JS, since nothing could be saved. */
 (function () {
   const P = window.PURPI;
@@ -7,10 +8,9 @@
   if (!P || !P.profile || !root) return;
 
   const status = root.querySelector("[data-whoami-status]");
-  const leave = root.querySelector("[data-whoami-leave]");
   const exportBtn = root.querySelector("[data-whoami-export]");
   const inputs = [...root.querySelectorAll('input[name="whoami"]')];
-  const INTRO = "Quiz e giochi finiscono nel tuo profilo. Per farli vedere agli altri, esporta le risposte.";
+  const INTRO = "Scegli bene: su questo browser la scelta è definitiva. Quiz e giochi finiscono nel tuo profilo.";
   let paintToken = 0;
 
   root.hidden = false;
@@ -34,14 +34,17 @@
   function paint() {
     const id = P.profile.current();
     const token = ++paintToken;
-    inputs.forEach((i) => (i.checked = i.value === id));
-    leave.hidden = !id;
+    inputs.forEach((i) => {
+      i.checked = i.value === id;
+      i.disabled = Boolean(id);
+      i.closest(".whoami__opt").hidden = Boolean(id) && i.value !== id;
+    });
     exportBtn.hidden = !id;
     if (!id) {
       status.textContent = INTRO;
       return;
     }
-    const opened = `Profilo di ${P.readers[id]} aperto.`;
+    const opened = `Profilo di ${P.readers[id]}, fisso su questo browser.`;
     status.textContent = `${opened} Carico i tuoi dati…`;
     P.profile.load(id).then((data) => {
       if (token === paintToken) status.textContent = `${opened} ${describe(P.profile.summarize(data))}`;
@@ -74,10 +77,6 @@
 
   root.addEventListener("change", (ev) => {
     if (ev.target.name === "whoami") P.profile.select(ev.target.value);
-    paint();
-  });
-  leave.addEventListener("click", () => {
-    P.profile.select(null);
     paint();
   });
   exportBtn.addEventListener("click", exportAnswers);
