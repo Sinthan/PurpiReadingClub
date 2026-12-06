@@ -63,3 +63,8 @@
   .map__dot { --s: calc(0.55rem + var(--n) * 0.22rem); font-size: 0; box-shadow: 0 0 0 2px var(--paper); }
   .fact { grid-template-columns: 52px minmax(0, 1fr); }
 }
+
+.facts__more { display: flex; justify-content: center; margin-top: 0.4rem; }
+.fact.is-new p { animation: fact-in 0.45s var(--ease-out) both; }
+@keyframes fact-in { from { opacity: 0; translate: 0 6px; filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) { .fact.is-new p { animation: none; } }

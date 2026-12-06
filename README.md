@@ -10,6 +10,8 @@ pages/
   infodump.html            book trivia: pages, us vs Goodreads, years, author map, screen, one fact per book
   recensioni.html          quotes, quiz, remix, stats on reviews, "Caso da analizzare"
   quizzetone.html          "Il quizzetone, non quello di Zambra": televote with club rankings
+  coming-soon.html         locked page ("Coming soon!") until the next section is ready
+  personale.html           per-reader page: stats, picks, quote, nickname, suggestions, shareable card
 assets/img/
   logo.png                 original logo
   logo-base.png            logo without pupils (landing eyes animation)
@@ -27,7 +29,7 @@ css/
   layout/                  page shell, panels
   components/              paper, ink, reveal, reader, rewind-mark, button, pager, seal,
                            octo, stamp, stats, quote, quiz, remix, case-file, action, profile, televote
-  pages/                   landing, rewind, infodump, reviews, quizzetone (page-only rules)
+  pages/                   landing, rewind, infodump, reviews, quizzetone, locked, personale (page-only rules)
 js/                        classic scripts (no modules), so pages also work opened from disk
   paper.js                 every page: random paper material, colour and torn edge per sheet
   seal-motion.js           landing: pupils follow mouse (desktop) / scroll (touch)
@@ -37,7 +39,11 @@ js/                        classic scripts (no modules), so pages also work open
   data/reviews.js          written reviews from the PDF + hand-picked remix presets
   data/library.js          inside the books: characters, couples, animals, places, twists, scenes
   data/quizzetone.js       televote questions (each draws its options from library.js)
+  data/facts.js            info dump: pool of verified curiosities per book
+  data/personal.js         what each reader's shareable card shows
   quizzetone.js            televote: podium per question, club ranking
+  infodump.js              one random curiosity per book, new set on every visit
+  personale.js             reader picker + 1080x1350 PNG card (download / share)
   lib/utils.js             shared helpers (sentence split, shuffle, octopus markup)
   lib/profile.js           reader profiles: browser copy + exported files in data/
   quiz.js                  "Indovina chi l'ha scritto": random rounds

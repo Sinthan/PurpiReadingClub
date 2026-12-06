@@ -71,7 +71,6 @@
     const hint = node.querySelector("[data-hint]");
     hint.textContent = q.hint || "";
     hint.hidden = !q.hint;
-    node.querySelector("[data-madeup]").hidden = !q.madeUp;
     const group = node.querySelector("[data-opts]");
     group.setAttribute("aria-label", q.title);
     const chip = (o, withNote) => {
