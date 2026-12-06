@@ -1,0 +1,14 @@
+/* Wrapped-style previous / next buttons, fixed at the bottom. No navbar. */
+.pager { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 0 clamp(0.75rem, 3vw, 2rem) calc(0.9rem + env(safe-area-inset-bottom)); pointer-events: none; }
+.pager__btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 0.55rem; min-height: 52px; padding: 0 1.2rem; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 5px 0 rgb(60 40 10 / 0.25); transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out); }
+.pager__btn svg { width: 22px; height: 22px; flex: none; }
+.pager__btn--prev { background: var(--card); color: var(--ink); }
+.pager__btn--next { margin-left: auto; background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 var(--accent-dark); }
+.pager__btn:hover, .pager__btn:focus-visible { transform: translateY(-2px); }
+.pager__btn--prev:hover svg { translate: -3px 0; }
+.pager__btn--next:hover svg { translate: 3px 0; }
+.pager__btn svg { transition: translate 0.2s var(--ease-out); }
+.pager__btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgb(60 40 10 / 0.25); }
+.pager__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pager__kicker { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; line-height: 1; }
+.pager__label { line-height: 1.15; }

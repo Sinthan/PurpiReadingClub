@@ -1,0 +1,3 @@
+/* Reviews page: only what no other page uses. */
+.rv-hero .lead { max-width: 34em; }
+.rv-hero .legend-chips { margin-top: 0.5rem; --avatar: 36px; }

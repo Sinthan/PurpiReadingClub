@@ -1,0 +1,30 @@
+/* "Who wrote it?" quiz, pure CSS: radios inside labels, :has() for state, counters for the score. */
+.quiz { counter-reset: score answered; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+.quiz__item { position: relative; display: grid; gap: 0.75rem; align-content: start; padding: 1.25rem; border-radius: 1.25rem; background: rgb(255 255 255 / 0.5); }
+.quiz__top { display: grid; grid-template-columns: 1fr 72px; gap: 0.75rem; align-items: start; }
+.quiz__book { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.quiz__quote { margin: 0.3rem 0 0; font: 700 1.2rem / 1.25 var(--font-display); }
+.quiz__opts { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; margin: 0; padding: 0; }
+.quiz__opt { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.25rem 0.75rem 0.25rem 0.25rem; border-radius: 999px; background: var(--c-soft); color: var(--c-ink); font-weight: 700; font-size: 0.95rem; cursor: pointer; --avatar: 34px; transition: transform 0.15s var(--ease-out); }
+.quiz__opt:hover { transform: translateY(-2px); }
+.quiz__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.quiz__opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.quiz input:checked { counter-increment: answered; }
+.quiz [data-ok] input:checked { counter-increment: answered score; }
+
+/* Answered: lock, show the right author, mark a wrong pick. */
+.quiz__item:has(input:checked) .quiz__opt { pointer-events: none; opacity: 0.45; }
+.quiz__item:has(input:checked) .quiz__opt[data-ok] { opacity: 1; background: var(--c-strong); color: var(--c-on); animation: quiz-pop 0.45s var(--ease-spring); }
+.quiz__item:has(input:checked) .quiz__opt[data-ok]::after { content: "✓"; margin-left: 0.15rem; }
+.quiz__opt:not([data-ok]):has(input:checked) { opacity: 1; outline: 3px solid var(--sin); text-decoration: line-through; }
+.quiz__verdict { display: none; margin: 0; font-weight: 700; }
+.quiz__item:has([data-ok] input:checked) .quiz__verdict--ok,
+.quiz__item:has(.quiz__opt:not([data-ok]) input:checked) .quiz__verdict--ko { display: block; animation: quiz-pop 0.45s var(--ease-spring); }
+.quiz__verdict--ko { color: var(--sin); }
+
+.quiz__score { grid-column: 1 / -1; display: none; align-items: baseline; gap: 0.5rem; justify-self: center; padding: 0.6rem 1.4rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.quiz:has(input:checked) .quiz__score { display: flex; }
+.quiz__score-n::before { content: counter(score); font: 900 1.8rem / 1 var(--font-display); }
+.quiz__score-of::before { content: counter(answered); }
+
+@keyframes quiz-pop { from { scale: 0.7; opacity: 0; } }

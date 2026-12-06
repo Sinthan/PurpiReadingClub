@@ -1,0 +1,14 @@
+/* Scroll-driven reveals (pure CSS, progressive: no support = static page). */
+@property --n { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --m { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@keyframes rise { from { opacity: 0; translate: 0 48px; rotate: -1.2deg; } }
+@keyframes slide-in { from { opacity: 0; translate: 40px 0; scale: 0.94; } }
+@keyframes grow { from { width: 0; } }
+@keyframes count { from { --n: 0; --m: 0; } }
+@keyframes stamp-in { from { opacity: 0; scale: 2.4; } }
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .bars i, .gantt i, .meter i { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+  .count { animation: count linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .stamp { animation: stamp-in linear both; animation-timeline: view(); animation-range: entry 30% entry 90%; }
+}

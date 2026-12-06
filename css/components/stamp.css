@@ -1,0 +1,2 @@
+/* "Peccato Capitale" rubber stamp. */
+.stamp { display: inline-block; margin-left: 0.5rem; padding: 0.1em 0.5em; border: 3px solid var(--sin); color: var(--sin); font: 900 0.72rem / 1.4 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; vertical-align: middle; transform: rotate(-6deg); }

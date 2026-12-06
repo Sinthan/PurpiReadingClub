@@ -1,0 +1,10 @@
+/* Quote card: a note taped to the page, tape in the author's colour. */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 2rem 1.5rem; padding-top: 0.75rem; }
+.qcard { position: relative; margin: 0; display: grid; grid-template-columns: 1fr clamp(72px, 22%, 96px); gap: 0.25rem 0.75rem; align-content: start; padding: 1.75rem 1.25rem 1.25rem; background: var(--card); border-radius: 6px; box-shadow: 0 8px 16px rgb(60 40 10 / 0.18); rotate: var(--r, 0deg); transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
+.qcard:hover { rotate: 0deg; translate: 0 -4px; }
+.qcard::before { content: ""; position: absolute; top: -13px; left: 50%; width: 104px; height: 26px; translate: -50% 0; rotate: -4deg; background: var(--c); opacity: 0.85; clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 10%, 100% 22%, 96% 34%, 100% 46%, 96% 58%, 100% 70%, 96% 82%, 100% 100%, 0 100%, 4% 88%, 0 76%, 4% 64%, 0 52%, 4% 40%, 0 28%); }
+.qcard__text { grid-column: 1; margin: 0; font: 700 clamp(1.25rem, 2.6vw, 1.65rem) / 1.2 var(--font-display); letter-spacing: -0.01em; }
+.qcard__text::before { content: "“"; display: block; height: 0.55em; font-size: 2.6em; line-height: 1; color: var(--c); }
+.qcard .octo { grid-column: 2; grid-row: 1; align-self: start; }
+.qcard__by { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.92rem; color: var(--ink-soft); --avatar: 40px; }
+.qcard__by cite { font-style: italic; color: var(--ink); }

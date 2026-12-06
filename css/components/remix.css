@@ -1,0 +1,30 @@
+/* Remix: a ransom-note collage of real review fragments. Radios switch the note, labels shuffle. */
+.remix { position: relative; display: grid; gap: 1rem; }
+.remix__state { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.remix__note { display: none; margin: 0; padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: 6px; background: var(--card); box-shadow: 0 8px 16px rgb(60 40 10 / 0.18); rotate: -0.6deg; }
+.remix__title { margin-bottom: 0.9rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.remix__text { line-height: 2.3; }
+.frag { display: inline; padding: 0.12em 0.42em; margin-right: 0.18em; background: var(--c-soft); border-bottom: 3px solid var(--c); box-decoration-break: clone; -webkit-box-decoration-break: clone; color: var(--ink); animation: frag-in 0.5s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.frag:nth-child(3n + 1) { font: 700 1.05rem var(--font-body); text-transform: uppercase; letter-spacing: 0.03em; }
+.frag:nth-child(3n + 2) { font: italic 600 1.35rem var(--font-display); }
+.frag:nth-child(3n) { font: 900 1.3rem var(--font-display); letter-spacing: -0.01em; }
+.remix__src { margin-top: 1rem; font-size: 0.85rem; color: var(--ink-soft); }
+.remix__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.remix__shuffle { display: none; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 1.5rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 var(--accent-dark); transition: transform 0.2s var(--ease-out); }
+.remix__shuffle svg { width: 20px; height: 20px; transition: rotate 0.4s var(--ease-out); }
+.remix__shuffle:hover svg { rotate: 180deg; }
+.remix__shuffle:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark); }
+.remix__count { display: none; font-weight: 700; color: var(--ink-soft); }
+.remix:has(.remix__state:focus-visible) .remix__note { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.remix__state:nth-of-type(1):checked ~ .remix__note--1,
+.remix__state:nth-of-type(2):checked ~ .remix__note--2,
+.remix__state:nth-of-type(3):checked ~ .remix__note--3 { display: block; }
+.remix__state:nth-of-type(1):checked ~ .remix__controls .remix__shuffle--2,
+.remix__state:nth-of-type(2):checked ~ .remix__controls .remix__shuffle--3,
+.remix__state:nth-of-type(3):checked ~ .remix__controls .remix__shuffle--1 { display: inline-flex; }
+.remix__state:nth-of-type(1):checked ~ .remix__controls .remix__count--1,
+.remix__state:nth-of-type(2):checked ~ .remix__controls .remix__count--2,
+.remix__state:nth-of-type(3):checked ~ .remix__controls .remix__count--3 { display: block; }
+
+@keyframes frag-in { from { opacity: 0; translate: 0 -14px; rotate: var(--r, 8deg); scale: 1.3; } }

@@ -1,8 +1,9 @@
+/* Layered torn sheets. Zero-specificity display so layouts (e.g. .panel__in grid) can override it. */
+:where(.sheet__paper) { display: block; }
 /* Layered torn sheets. .sheet carries the shadow, .sheet__paper carries the torn clip. */
 .stack { position: relative; width: min(1040px, 92vw); }
 .sheet { filter: drop-shadow(0 8px 12px rgb(60 40 10 / 0.28)); }
 .sheet__paper {
-  display: block;
   height: 100%;
   background: var(--grain), var(--paper);
   clip-path: var(--tear);

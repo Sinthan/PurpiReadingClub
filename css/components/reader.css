@@ -1,0 +1,11 @@
+/* Reader identity: one class sets the colour legend for everything inside.
+   --c-strong/--c-on = solid highlight + its readable text colour. */
+.is-agostino { --c: var(--c-agostino); --c-ink: var(--c-agostino-ink); --c-soft: var(--c-agostino-soft); --c-strong: var(--c-agostino-ink); --c-on: #fff; }
+.is-domenico { --c: var(--c-domenico); --c-ink: var(--c-domenico-ink); --c-soft: var(--c-domenico-soft); --c-strong: var(--c-domenico-ink); --c-on: #fff; }
+.is-pasquale { --c: var(--c-pasquale); --c-ink: var(--c-pasquale-ink); --c-soft: var(--c-pasquale-soft); --c-strong: var(--c-pasquale); --c-on: var(--ink); }
+
+.avatar { width: var(--avatar, 44px); height: var(--avatar, 44px); flex: none; border-radius: 50%; object-fit: cover; border: 3px solid var(--c); background: var(--c-soft); }
+.reader-name { font-weight: 700; color: var(--c-ink); }
+
+.legend-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.legend-chips li { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.9rem 0.3rem 0.3rem; border-radius: 999px; background: var(--c-soft); font-weight: 700; color: var(--c-ink); }

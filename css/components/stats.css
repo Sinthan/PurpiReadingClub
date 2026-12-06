@@ -1,13 +1,13 @@
 /* Data components: tiles, rankings, timeline, member cards, insights. */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
-.tile { padding: 1rem; border: 2px dashed var(--slate, #acacbc); border-radius: 1rem; background: rgb(255 255 255 / 0.4); }
+.tile { padding: 1rem; border: 2px dashed #acacbc; border-radius: 1rem; background: rgb(255 255 255 / 0.4); }
 .tile b { display: block; font: 900 clamp(2.4rem, 7vw, 3.6rem) / 1 var(--font-display); color: var(--accent-dark); }
 .tile span { font-size: 0.9rem; color: var(--ink-soft); }
 .count::before { counter-reset: n var(--n) m var(--m, 0); content: counter(n); }
 .count--dec::before { content: counter(n) "," counter(m, decimal-leading-zero); }
 .count--pct::after { content: "%"; }
 
-.bars, .gantt, .picks { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+.bars, .gantt { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
 .bars li { display: grid; grid-template-columns: minmax(6.5rem, 12rem) 1fr 2.6rem; gap: 0.6rem; align-items: center; font-size: 0.9rem; }
 .bars i { display: block; height: 1rem; width: calc(var(--v) / 5 * 100%); border-radius: 99px; background: var(--accent); }
 .bars .sin i { background: var(--sin); }
@@ -15,17 +15,16 @@
 
 .gantt li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; align-items: center; font-size: 0.8rem; }
 .gantt div { position: relative; height: 1.1rem; background: rgb(0 0 0 / 0.06); border-radius: 99px; }
-.gantt i { position: absolute; top: 0; bottom: 0; left: calc(var(--s) / 334 * 100%); width: calc(var(--d) / 334 * 100%); min-width: 6px; border-radius: 99px; background: var(--c); }
-.gantt .p, .p { --c: var(--c-pasquale); } .gantt .a, .a { --c: var(--c-agostino); } .gantt .d, .d { --c: var(--c-domenico); }
+.gantt i { position: absolute; top: 0; bottom: 0; left: calc(var(--s) / 334 * 100%); width: calc(var(--d) / 334 * 100%); min-width: 6px; border-radius: 99px; background: var(--c); box-shadow: inset 0 0 0 1.5px var(--c-ink, transparent); }
 .gantt .over i { outline: 2px solid var(--sin); outline-offset: 1px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.85rem; margin-bottom: 0.75rem; }
 .legend span::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border-radius: 50%; background: var(--c); }
 
 .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
 .member { position: relative; padding: 1.25rem; border-radius: 1.25rem; background: rgb(255 255 255 / 0.5); }
-.member img { width: 112px; aspect-ratio: 1; object-fit: cover; border: 6px solid #fff; border-radius: 0.5rem; box-shadow: 0 6px 12px rgb(60 40 10 / 0.25); transform: rotate(-3deg); }
+.member img { width: 112px; aspect-ratio: 1; object-fit: cover; border: 6px solid #fff; border-radius: 0.5rem; box-shadow: 0 0 0 3px var(--c), 0 6px 12px rgb(60 40 10 / 0.25); transform: rotate(-3deg); }
 .member h3 { font: 900 1.8rem / 1 var(--font-display); margin: 0.6rem 0 0.1rem; }
-.member h3 + p { color: var(--c, var(--accent)); font-weight: 700; margin-bottom: 0.6rem; }
+.member h3 + p { color: var(--c-ink, var(--accent)); font-weight: 700; margin-bottom: 0.6rem; }
 .member dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.8rem; font-size: 0.9rem; }
 .member dt { color: var(--ink-soft); } .member dd { margin: 0; font-weight: 700; }
 
@@ -34,5 +33,14 @@
 .insight b { display: block; font: 900 2.4rem / 1 var(--font-display); color: var(--accent-dark); margin-bottom: 0.3rem; }
 .insight h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
 .insight p { font-size: 0.92rem; color: var(--ink); }
-.picks li { padding: 0.5rem 0.8rem; border-radius: 0.6rem; background: rgb(255 255 255 / 0.5); font-size: 0.92rem; }
-details { margin-top: 0.75rem; } summary { cursor: pointer; font-weight: 700; }
+
+/* Meter: one bar per reader, scaled to --max. */
+.meter { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+.meter li { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 0.75rem; align-items: center; }
+.meter__bar { grid-column: 2; display: flex; align-items: center; gap: 0.6rem; }
+.meter i { display: block; height: 1.15rem; width: calc(var(--v) / var(--max) * 100%); border-radius: 99px; background: var(--c); box-shadow: inset 0 0 0 1.5px var(--c-ink); }
+.meter b { font: 900 1.3rem / 1 var(--font-display); color: var(--c-ink); white-space: nowrap; }
+.meter small { grid-column: 2; font-size: 0.85rem; color: var(--ink-soft); }
+.insight { position: relative; }
+.insight .octo { position: absolute; right: 0.6rem; top: 0.6rem; width: 64px; }
+.insight:has(.octo) h3, .insight:has(.octo) b { padding-right: 4.5rem; }
