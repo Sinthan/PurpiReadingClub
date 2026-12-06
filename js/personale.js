@@ -159,7 +159,8 @@
     r.stats.forEach(function (s, i) {
       var x0 = sx + i * sw;
       roundRect(ctx, x0 + 8, sy, sw - 16, 150, 24); ctx.fillStyle = soft; ctx.fill();
-      ctx.fillStyle = ink; ctx.font = "900 58px " + display;
+      ctx.fillStyle = ink;
+      fit(ctx, s[0], "900 {s}px " + display, 58, sw - 40);
       ctx.fillText(s[0], x0 + sw / 2, sy + 72);
       ctx.fillStyle = muted; ctx.font = "700 22px " + body;
       lines(ctx, s[1], sw - 40, 2).forEach(function (l, j) { ctx.fillText(l, x0 + sw / 2, sy + 108 + j * 26); });

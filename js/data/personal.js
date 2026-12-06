@@ -11,20 +11,20 @@ window.PURPI = Object.assign(window.PURPI || {}, {
             "photo": "../assets/img/members/agostino.jpg",
             "stats": [
                   [
-                        "4",
-                        "libri proposti"
-                  ],
-                  [
-                        "3,84",
-                        "media dei suoi libri"
-                  ],
-                  [
                         "1466",
                         "pagine proposte"
                   ],
                   [
-                        "12/12",
-                        "review scritte"
+                        "1,1 mln",
+                        "parole lette"
+                  ],
+                  [
+                        "3",
+                        "generi esplorati"
+                  ],
+                  [
+                        "3,84",
+                        "media dei suoi libri"
                   ]
             ]
       },
@@ -35,20 +35,20 @@ window.PURPI = Object.assign(window.PURPI || {}, {
             "photo": "../assets/img/members/domenico.jpg",
             "stats": [
                   [
-                        "4",
-                        "libri proposti"
-                  ],
-                  [
-                        "3,75",
-                        "media dei suoi libri"
-                  ],
-                  [
                         "1249",
                         "pagine proposte"
                   ],
                   [
-                        "10/12",
-                        "review scritte"
+                        "1,1 mln",
+                        "parole lette"
+                  ],
+                  [
+                        "4",
+                        "generi esplorati"
+                  ],
+                  [
+                        "3,75",
+                        "media dei suoi libri"
                   ]
             ]
       },
@@ -59,20 +59,20 @@ window.PURPI = Object.assign(window.PURPI || {}, {
             "photo": "../assets/img/members/pasquale.jpg",
             "stats": [
                   [
-                        "4",
-                        "libri proposti"
-                  ],
-                  [
-                        "3,58",
-                        "media dei suoi libri"
-                  ],
-                  [
                         "1042",
                         "pagine proposte"
                   ],
                   [
-                        "12/12",
-                        "review scritte"
+                        "1,1 mln",
+                        "parole lette"
+                  ],
+                  [
+                        "2",
+                        "generi esplorati"
+                  ],
+                  [
+                        "3,58",
+                        "media dei suoi libri"
                   ]
             ]
       }

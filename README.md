@@ -6,9 +6,10 @@ Screens, in order: `index.html` → `pages/rewind.html` → `pages/infodump.html
 ```
 index.html                 landing
 pages/
-  rewind.html              numbers, readers, insights, timeline, ranking
-  infodump.html            book trivia: pages, us vs Goodreads, years, author map, screen, one fact per book
-  recensioni.html          quotes, quiz, remix, stats on reviews, "Caso da analizzare"
+  rewind.html              numbers, readers, insights, timeline, words of the year, ranking
+  infodump.html            book trivia: pages, us vs Goodreads, years, authors' ages, author + settings maps,
+                           screen, awards shelf, one fact per book
+  recensioni.html          quotes, quiz, remix, stats on reviews, genres, words-read estimate, "Caso da analizzare"
   quizzetone.html          "Il quizzetone, non quello di Zambra": televote with club rankings
   coming-soon.html         locked page ("Coming soon!") until the next section is ready
   personale.html           per-reader page: stats, picks, quote, nickname, suggestions, shareable card
@@ -27,7 +28,7 @@ css/
   main.css                 entry point: imports only
   base/                    tokens (incl. reader colours), reset, typography
   layout/                  page shell, panels
-  components/              paper, ink, reveal, reader, rewind-mark, button, pager, seal,
+  components/              paper, ink, reveal, reader, rewind-mark, button, pager, seal, hbar,
                            octo, stamp, stats, quote, quiz, remix, case-file, action, profile, televote
   pages/                   landing, rewind, infodump, reviews, quizzetone, locked, personale (page-only rules)
 js/                        classic scripts (no modules), so pages also work opened from disk
