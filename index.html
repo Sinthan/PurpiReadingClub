@@ -44,7 +44,10 @@
               <label class="whoami__opt is-pasquale"><input type="radio" name="whoami" value="pasquale"><img class="avatar" src="assets/img/members/pasquale.jpg" alt="" width="40" height="40">Pasquale</label>
             </div>
             <p class="whoami__status" data-whoami-status aria-live="polite"></p>
-            <button class="whoami__leave" type="button" data-whoami-leave hidden>Gioca senza profilo</button>
+            <div class="whoami__actions">
+              <button class="whoami__export" type="button" data-whoami-export hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Esporta le mie risposte</button>
+              <button class="whoami__leave" type="button" data-whoami-leave hidden>Gioca senza profilo</button>
+            </div>
           </fieldset>
           <a class="button" href="pages/rewind.html"><span class="button__label">Spruzzati tutto</span></a>
         </div>
@@ -67,6 +70,7 @@
     <i class="splat splat--4" aria-hidden="true"></i>
   </main>
 
+  <script src="js/paper.js"></script>
   <script defer src="js/data/readers.js"></script>
   <script defer src="js/lib/profile.js"></script>
   <script defer src="js/whoami.js"></script>

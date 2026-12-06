@@ -1,13 +1,42 @@
-/* Layered torn sheets. Zero-specificity display so layouts (e.g. .panel__in grid) can override it. */
-:where(.sheet__paper) { display: block; }
-/* Layered torn sheets. .sheet carries the shadow, .sheet__paper carries the torn clip. */
+/* Layered torn sheets. .sheet carries shadow + look variables, .sheet__paper paints and clips.
+   Look = material (pattern) + tint (base colour) + tear (edge shape); js/paper.js picks them at
+   random per sheet on every load. Without JS: aged cream paper, zigzag edge. */
+:where(.sheet__paper) { display: block; } /* zero specificity: layouts (.panel__in grid) override it */
 .stack { position: relative; width: min(1040px, 92vw); }
-.sheet { filter: drop-shadow(0 8px 12px rgb(60 40 10 / 0.28)); }
+.sheet {
+  --sheet-base: var(--paper);
+  --sheet-pattern: none;
+  --sheet-tear: var(--tear-zigzag);
+  filter: drop-shadow(0 8px 12px rgb(60 40 10 / 0.28));
+}
 .sheet__paper {
   height: 100%;
-  background: var(--grain), var(--paper);
-  clip-path: var(--tear);
+  background: var(--sheet-pattern), var(--grain), var(--sheet-base);
+  clip-path: var(--sheet-tear);
 }
+
+/* Tints */
+.sheet[data-tint="ivory"] { --sheet-base: var(--paper-ivory); }
+.sheet[data-tint="lavender"] { --sheet-base: var(--paper-lavender); }
+.sheet[data-tint="mint"] { --sheet-base: var(--paper-mint); }
+.sheet[data-tint="butter"] { --sheet-base: var(--paper-butter); }
+.sheet[data-tint="blush"] { --sheet-base: var(--paper-blush); }
+/* Materials (kraft brings its own colour, so it comes after the tints) */
+.sheet[data-material="grid"] { --sheet-pattern: var(--pattern-grid); }
+.sheet[data-material="lined"] { --sheet-pattern: var(--pattern-lined); }
+.sheet[data-material="dotted"] { --sheet-pattern: var(--pattern-dotted); }
+.sheet[data-material="parchment"] { --sheet-pattern: var(--pattern-parchment); }
+.sheet[data-material="kraft"] { --sheet-base: var(--paper-kraft); --sheet-pattern: var(--pattern-fibers); }
+/* Edges */
+.sheet[data-tear="rough"] { --sheet-tear: var(--tear-rough); }
+.sheet[data-tear="wave"] { --sheet-tear: var(--tear-wave); }
+.sheet[data-tear="deckle"] { --sheet-tear: var(--tear-deckle); }
+.sheet[data-tear="double"] { --sheet-tear: var(--tear-double); }
+
+/* Panels get a tiny random tilt from js/paper.js */
+.sheet.panel { rotate: var(--sheet-tilt, 0deg); }
+
+/* Landing stack: back sheets darker for depth */
 .sheet--back, .sheet--mid {
   position: absolute;
   inset: 0;
@@ -17,8 +46,9 @@
   animation-delay: var(--delay);
 }
 .sheet--back { --tx: -14px; --ty: 12px; --rot: -2.4deg; --delay: 0s; }
-.sheet--back .sheet__paper { background: var(--grain), var(--paper-shade); }
+.sheet--back .sheet__paper { filter: brightness(0.9); }
 .sheet--mid { --tx: 10px; --ty: 6px; --rot: 1.4deg; --delay: 0.14s; z-index: 2; }
+.sheet--mid .sheet__paper { filter: brightness(0.95); }
 .sheet--front { position: relative; z-index: 3; animation: sheet-in 0.9s 0.28s var(--ease-out) both; }
 
 @keyframes sheet-in {

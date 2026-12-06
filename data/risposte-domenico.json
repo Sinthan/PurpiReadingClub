@@ -1,0 +1,11 @@
+{
+  "format": "purpi-risposte",
+  "version": 2,
+  "reader": "domenico",
+  "exportedAt": null,
+  "profile": {
+    "quiz": { "answers": {}, "rounds": {} },
+    "remix": { "events": {}, "saved": {} },
+    "answers": {}
+  }
+}

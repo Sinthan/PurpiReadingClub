@@ -15,6 +15,8 @@ assets/img/
   costumes/<book>.svg      octopus costumes, used ONLY next to a specific book
   members/<name>.jpg       reader photos
   splat.svg
+data/
+  risposte-<reader>.json   exported answers, one file per reader (upload replaces it)
 css/
   main.css                 entry point: imports only
   base/                    tokens (incl. reader colours), reset, typography
@@ -23,13 +25,14 @@ css/
                            octo, stamp, stats, quote, quiz, remix, case-file, action, profile
   pages/                   landing, rewind, reviews (page-only rules)
 js/                        classic scripts (no modules), so pages also work opened from disk
+  paper.js                 every page: random paper material, colour and torn edge per sheet
   seal-motion.js           landing: pupils follow mouse (desktop) / scroll (touch)
   whoami.js                landing: "Chi sei?" picker, opens the reader profile
   player.js                game pages: "Giochi come X" badge
   data/readers.js          the three readers (shared)
   data/reviews.js          written reviews from the PDF + hand-picked remix presets
   lib/utils.js             shared helpers (sentence split, shuffle, octopus markup)
-  lib/profile.js           reader profiles saved in this browser (localStorage, no login)
+  lib/profile.js           reader profiles: browser copy + exported files in data/
   quiz.js                  "Indovina chi l'ha scritto": random rounds
   remix.js                 random / curated remixes, filter by reader
 ```
@@ -42,7 +45,17 @@ BEM-style class names; JS only for behaviour (pages still work without it). All 
 
 ## Reader profiles
 
-No accounts. The landing asks "Chi sei?"; the choice and every quiz answer / remix are stored in
-`localStorage` under `purpi.profile.v1` (schema at the top of `js/lib/profile.js`).
-Data lives only in the browser where it was saved. New games or questions should write through
-`PURPI.profile.update(fn)` or `PURPI.profile.answer(id, value)`.
+No accounts, no server. The landing asks "Chi sei?" (remembered per browser); every quiz answer,
+quiz round, remix and future question/vote is saved in that browser.
+To share them, each reader taps "Esporta le mie risposte" on the landing: it produces
+`risposte-<reader>.json`. Upload it to `data/` in this repo (replacing the old one) and the site
+shows it to everyone. Pages always merge the repo file with the reader's own browser copy.
+
+Data layout and API: top of `js/lib/profile.js`. New games or questions write through
+`PURPI.profile.record(list, value)` or `PURPI.profile.answer(questionId, value)`;
+pages read with `PURPI.profile.load(id)` / `loadAll()`.
+
+### Reset
+
+- Everyone: replace the three files in `data/` with the empty ones (git history has them).
+- One device: clear the site's data in the browser ("Chi sei?" and the local copy).

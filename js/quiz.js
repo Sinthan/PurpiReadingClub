@@ -1,7 +1,7 @@
 /* "Indovina chi l'ha scritto": a new random round of quotes on every load and on "Nuovo giro".
    Markup comes from <template id="quiz-item-tpl">; answer state and live score stay in CSS (quiz.css).
    Without JS the static round in the HTML still works.
-   With a reader profile open (see js/lib/profile.js) every answer and round score is saved. */
+   With a reader profile open (js/lib/profile.js) every answer and round score is saved (online if configured). */
 (function () {
   const P = window.PURPI;
   const root = document.querySelector("[data-quiz]");
@@ -101,17 +101,14 @@
     const item = input.closest(".quiz__item");
     if (!P.profile || !item || !item.dataset.reader) return;
     const chosen = input.value;
-    P.profile.update((profile, me) => {
-      profile.quiz.answers.push({
-        round: roundId,
-        at: new Date().toISOString(),
-        book: item.dataset.book,
-        text: item.dataset.text,
-        correct: item.dataset.reader,
-        chosen,
-        ok: chosen === item.dataset.reader,
-        self: item.dataset.reader === me,
-      });
+    P.profile.record("quiz/answers", {
+      round: roundId,
+      book: item.dataset.book,
+      text: item.dataset.text,
+      correct: item.dataset.reader,
+      chosen,
+      ok: chosen === item.dataset.reader,
+      self: item.dataset.reader === P.profile.current(),
     });
   }
 
@@ -123,7 +120,7 @@
     verdict.textContent = VERDICTS.find(([min]) => score >= min)[1];
     if (!roundSaved && P.profile) {
       roundSaved = true;
-      P.profile.update((profile) => profile.quiz.rounds.push({ id: roundId, at: new Date().toISOString(), score, total: ROUND }));
+      P.profile.record("quiz/rounds", { round: roundId, score, total: ROUND });
     }
   });
 

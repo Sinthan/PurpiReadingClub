@@ -93,14 +93,14 @@
     randomCount++;
     const suffix = who === "tutti" ? "" : ` · solo ${P.readers[who]}`;
     render(`Remix casuale #${randomCount}${suffix}`, randomPieces(who));
-    if (P.profile) P.profile.update((profile) => profile.remix.random++);
+    if (P.profile) P.profile.record("remix/events", { type: "random" });
   }
 
   function showPreset() {
     presetIndex = (presetIndex + 1) % P.remixPresets.length;
     const preset = P.remixPresets[presetIndex];
     render(`Remix d’autore ${presetIndex + 1}/${P.remixPresets.length} · ${preset.title}`, preset.pieces);
-    if (P.profile) P.profile.update((profile) => profile.remix.preset++);
+    if (P.profile) P.profile.record("remix/events", { type: "preset" });
   }
 
   /* "Salva nel profilo": visible only with a profile open; one save per remix. */
@@ -112,8 +112,7 @@
     saveBtn.hidden = !(P.profile && P.profile.current());
   }
   saveBtn.addEventListener("click", () => {
-    const snapshot = { at: new Date().toISOString(), ...currentRemix };
-    if (P.profile && P.profile.update((profile) => profile.remix.saved.push(snapshot))) setSaved(true);
+    if (P.profile && P.profile.record("remix/saved", currentRemix)) setSaved(true);
   });
   if (P.profile) window.addEventListener(P.profile.EVENT, paintSave);
   paintSave();

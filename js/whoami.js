@@ -1,4 +1,5 @@
-/* Landing: "Chi sei?" identity picker. Opens the reader's profile and shows what is saved so far.
+/* Landing: "Chi sei?" identity picker. Opens the reader's profile, shows what is saved so far
+   (repo file + this browser) and exports risposte-<reader>.json to upload in data/.
    Hidden without JS, since nothing could be saved. */
 (function () {
   const P = window.PURPI;
@@ -7,8 +8,10 @@
 
   const status = root.querySelector("[data-whoami-status]");
   const leave = root.querySelector("[data-whoami-leave]");
+  const exportBtn = root.querySelector("[data-whoami-export]");
   const inputs = [...root.querySelectorAll('input[name="whoami"]')];
-  const INTRO = "Quiz e giochi finiranno nel tuo profilo, salvato solo su questo dispositivo.";
+  const INTRO = "Quiz e giochi finiscono nel tuo profilo. Per farli vedere agli altri, esporta le risposte.";
+  let paintToken = 0;
 
   root.hidden = false;
   if (!P.profile.available()) {
@@ -17,21 +20,56 @@
     return;
   }
 
+  const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
   function describe(s) {
     if (!s || (!s.quizAnswers && !s.remixes && !s.questions)) return "Ancora nessuna partita: quiz e remix verranno salvati qui.";
-    const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
     const parts = [];
     if (s.quizAnswers) parts.push(`${n(s.quizAnswers, "risposta", "risposte")} al quiz, ${n(s.quizCorrect, "giusta", "giuste")}`);
     if (s.remixSaved) parts.push(n(s.remixSaved, "remix salvato", "remix salvati"));
     else if (s.remixes) parts.push(n(s.remixes, "remix creato", "remix creati"));
+    if (s.questions) parts.push(n(s.questions, "voto", "voti"));
     return `Finora: ${parts.join(" · ")}.`;
   }
 
   function paint() {
     const id = P.profile.current();
+    const token = ++paintToken;
     inputs.forEach((i) => (i.checked = i.value === id));
     leave.hidden = !id;
-    status.textContent = id ? `Profilo di ${P.readers[id]} aperto. ${describe(P.profile.summary(id))}` : INTRO;
+    exportBtn.hidden = !id;
+    if (!id) {
+      status.textContent = INTRO;
+      return;
+    }
+    const opened = `Profilo di ${P.readers[id]} aperto.`;
+    status.textContent = `${opened} Carico i tuoi dati…`;
+    P.profile.load(id).then((data) => {
+      if (token === paintToken) status.textContent = `${opened} ${describe(P.profile.summarize(data))}`;
+    });
+  }
+
+  /* Share sheet on phones (straight to Telegram), download elsewhere. */
+  async function exportAnswers() {
+    const out = await P.profile.exportFile();
+    if (!out) return;
+    const file = new File([out.text], out.name, { type: "application/json" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: out.name });
+        status.textContent = `${out.name} condiviso: va caricato nella cartella data del repo.`;
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") return; /* share sheet closed */
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = out.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    status.textContent = `${out.name} scaricato: va caricato nella cartella data del repo.`;
   }
 
   root.addEventListener("change", (ev) => {
@@ -42,6 +80,6 @@
     P.profile.select(null);
     paint();
   });
-  window.addEventListener(P.profile.EVENT, paint);
+  exportBtn.addEventListener("click", exportAnswers);
   paint();
 })();
