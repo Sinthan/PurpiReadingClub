@@ -1,0 +1,161 @@
+/* "The Awards": a dark gala stage with paper sheets. Until every answer file arrives the page
+   shows only the locked vault ("Coming soon!"), with blurred placeholder lines behind it. */
+.page--gala { --vault-bg: #221f36; background: radial-gradient(120% 80% at 50% 0%, #3b3560 0%, #1b1930 70%) fixed; }
+.page--gala .pager__btn { box-shadow: 0 6px 18px rgb(0 0 0 / 0.35); }
+
+/* ----- locked vault ----- */
+.vault { position: relative; display: grid; place-items: center; min-height: min(78vh, 680px); padding: clamp(1.5rem, 6vw, 4rem); overflow: hidden; border-radius: 6px; background: var(--vault-bg); color: var(--lavender); clip-path: var(--tear-rough); box-shadow: 0 20px 50px rgb(0 0 0 / 0.45); }
+.vault__ghost { position: absolute; inset: 12% 10%; display: grid; align-content: start; gap: 1.2rem; filter: blur(7px); opacity: 0.35; }
+.vault__ghost span { display: block; width: var(--w); height: 1.1rem; border-radius: 99px; background: var(--lavender); }
+.vault__ghost span:first-child { height: 2.6rem; }
+.vault__in { position: relative; display: grid; justify-items: center; gap: 1.1rem; text-align: center; max-width: 34rem; }
+.vault__lock { width: clamp(64px, 14vw, 96px); color: var(--medal-gold); filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.4)); animation: vault-shake 4s ease-in-out infinite; }
+.vault__kicker { margin: 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--medal-gold); }
+.vault__title { margin: 0; font: 900 clamp(2.6rem, 11vw, 5.5rem) / 0.95 var(--font-display); letter-spacing: -0.03em; color: var(--on-accent); text-wrap: balance; }
+.vault__text { margin: 0; font-size: clamp(1.1rem, 3.6vw, 1.4rem); line-height: 1.4; text-wrap: balance; }
+.vault__inbox { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; padding: 0; --avatar: 32px; }
+.vault__inbox[hidden] { display: none; }
+.vault__who { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.85rem 0.25rem 0.25rem; border-radius: 99px; background: rgb(255 255 255 / 0.08); font-weight: 700; font-size: 0.9rem; }
+.vault__who span { font-weight: 400; font-size: 0.8rem; opacity: 0.85; }
+.vault__who:not(.is-in) .avatar { filter: grayscale(1); opacity: 0.6; }
+.vault__who.is-in { background: var(--c-soft); color: var(--c-ink); }
+.vault .action { margin-top: 0.5rem; background: var(--lavender); color: var(--accent-dark); box-shadow: 0 5px 0 #8f84b8; }
+@keyframes vault-shake { 0%, 88%, 100% { rotate: 0deg; } 91% { rotate: -9deg; } 94% { rotate: 7deg; } 97% { rotate: -4deg; } }
+
+/* ----- hero ----- */
+.aw-hero__kicker { width: fit-content; margin: 0; padding: 0.3rem 0.9rem; border-radius: 99px; background: var(--accent-dark); color: var(--medal-gold); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.aw-hero__title { margin: 0; font: 900 clamp(3.2rem, 13vw, 7.5rem) / 0.9 var(--font-display); letter-spacing: -0.045em; color: var(--accent-dark); text-shadow: 0.04em 0.04em 0 var(--medal-gold); }
+.aw-hero__title em { font-weight: 600; color: var(--accent); }
+.aw-hero__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; }
+.aw-legend { --avatar: 32px; }
+
+/* ----- award cards ----- */
+.aw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; align-items: start; }
+.aw-card { display: grid; gap: 0.75rem; padding: 1.1rem; border: 2px solid rgb(46 43 69 / 0.12); border-radius: 1rem; background: rgb(255 255 255 / 0.55); }
+.aw-card--down { border-style: dashed; background: rgb(46 43 69 / 0.06); }
+.aw-card__head { display: grid; gap: 0.2rem; }
+.aw-card__kicker { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.aw-card__title { margin: 0; font: 900 1.35rem / 1.1 var(--font-display); color: var(--accent-dark); }
+.aw-card__hint { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+.aw-card__empty { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+.aw-env { --env-line: var(--accent-dark); --env-seal: var(--sin); display: flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; min-height: 64px; padding: 0.5rem 1rem; border: 0; border-radius: 0.9rem; background: var(--accent-dark); color: var(--on-accent); font: 700 1rem var(--font-body); cursor: pointer; box-shadow: 0 5px 0 #1f1c33; transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out); }
+.aw-env[hidden] { display: none; }
+.aw-env svg { width: 42px; flex: none; color: var(--medal-gold); }
+.aw-env:hover { transform: translateY(-2px); }
+.aw-env:hover svg { animation: aw-wiggle 0.5s ease-in-out; }
+.aw-env:active { transform: translateY(3px); box-shadow: 0 2px 0 #1f1c33; }
+.aw-env:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.aw-card--down .aw-env { --env-line: var(--ink-soft); background: var(--ink-soft); box-shadow: 0 5px 0 var(--ink); }
+.aw-card--down .aw-env svg { color: var(--medal-silver); }
+
+.aw-res { display: grid; gap: 0.75rem; }
+.aw-res[hidden] { display: none; }
+.aw-res:focus { outline: none; }
+.aw-win { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.9rem; }
+.aw-win__octos { display: flex; }
+.aw-win__octos .octo { width: 84px; }
+.aw-win__octos .octo + .octo { width: 64px; margin-left: -10px; }
+.aw-win__txt { display: grid; gap: 0.15rem; }
+.aw-win__label { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.aw-win__name { margin: 0; font: 900 clamp(1.35rem, 4vw, 1.8rem) / 1.05 var(--font-display); color: var(--ink); overflow-wrap: break-word; hyphens: auto; }
+.aw-win__note { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+.aw-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.25rem 0 0; }
+.aw-badge { padding: 0.15rem 0.6rem; border-radius: 99px; background: var(--medal-gold-soft); color: #6b5210; font-size: 0.75rem; font-weight: 700; }
+.aw-card--down .aw-badge { background: var(--medal-silver-soft); color: var(--ink-soft); }
+
+.aw-pod { list-style: none; display: grid; gap: 0.35rem; margin: 0; padding: 0; }
+.aw-pod__row { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr) auto auto; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem; border-radius: 0.7rem; background: rgb(255 255 255 / 0.6); }
+.aw-pod__row[data-rank="1"] { background: var(--medal-gold-soft); }
+.aw-pod__row[data-rank="2"] { background: var(--medal-silver-soft); }
+.aw-pod__row[data-rank="3"] { background: var(--medal-bronze-soft); }
+.aw-pod__medal { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--medal-gold); font: 900 0.95rem / 1 var(--font-display); color: var(--ink); }
+[data-rank="2"] > .aw-pod__medal { background: var(--medal-silver); }
+[data-rank="3"] > .aw-pod__medal { background: var(--medal-bronze); }
+.aw-pod__name { min-width: 0; font-weight: 700; line-height: 1.2; overflow-wrap: break-word; }
+.aw-pod__name small { display: block; font-size: 0.78rem; font-weight: 400; color: var(--ink-soft); }
+.aw-pod__pts { font: 900 0.95rem var(--font-display); color: var(--accent-dark); white-space: nowrap; }
+.aw-dots { display: flex; gap: 4px; }
+.aw-dot { --ring: var(--medal-gold); display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--c); color: var(--c-on); font: normal 700 0.72rem / 1 var(--font-body); box-shadow: 0 0 0 2px var(--ring); }
+.aw-dot[data-place="2"] { --ring: var(--medal-silver); }
+.aw-dot[data-place="3"] { --ring: var(--medal-bronze); }
+
+.aw-card.is-fresh .aw-res { animation: aw-open 0.55s var(--ease-out) both; }
+.aw-card.is-fresh .aw-win__name { animation: aw-pop 0.6s 0.15s var(--ease-spring) both; }
+
+/* ----- finale, facts ----- */
+.aw-grid--finale .aw-card { padding: 1.4rem; }
+.aw-grid--finale .aw-card__title { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+.aw-grid--finale .aw-win__octos .octo { width: 110px; }
+.aw-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.75rem; }
+.aw-facts--jury { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.aw-fact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 1rem; border: 2px dashed #acacbc; border-radius: 1rem; background: var(--c-soft, rgb(255 255 255 / 0.45)); }
+.aw-fact > div:only-child { grid-column: 1 / -1; }
+.aw-fact p { margin: 0; font-size: 0.9rem; }
+.aw-fact .octo { width: 84px; }
+.aw-fact--wide { grid-column: 1 / -1; }
+.aw-fact__kicker { font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.aw-fact__big { font: 900 clamp(1.4rem, 4vw, 1.8rem) / 1.1 var(--font-display) !important; color: var(--c-ink, var(--accent-dark)); overflow-wrap: break-word; }
+.aw-fact__quote { margin: 0.2rem 0 !important; font: italic 600 1.1rem / 1.35 var(--font-display) !important; color: var(--ink); }
+.aw-sub { margin: 0.5rem 0 0; font: 900 1.3rem var(--font-display); color: var(--accent-dark); }
+
+/* ----- medal table ----- */
+.aw-medals { list-style: none; display: grid; gap: 0.4rem; margin: 0; padding: 0; }
+.aw-medals__row { display: grid; grid-template-columns: 1.6rem 52px minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; padding: 0.35rem 0.7rem; border-radius: 0.8rem; background: rgb(255 255 255 / 0.55); }
+.aw-medals__row .octo { width: 52px; }
+.aw-medals__rank { font: 900 1.1rem var(--font-display); color: var(--accent-dark); }
+.aw-medals__name { min-width: 0; font-weight: 700; line-height: 1.2; }
+.aw-medals__name small { display: block; font-size: 0.78rem; font-weight: 400; color: var(--ink-soft); }
+.aw-medals__set { display: flex; gap: 0.3rem; }
+.aw-m { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--medal-gold); font: 900 0.95rem / 1 var(--font-display); color: var(--ink); }
+.aw-m--2 { background: var(--medal-silver); }
+.aw-m--3 { background: var(--medal-bronze); }
+.aw-m.is-zero { opacity: 0.3; }
+
+/* ----- jury ----- */
+.aw-pairs, .aw-jury, .aw-remixes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.75rem; }
+.aw-pair { display: grid; justify-items: center; gap: 0.2rem; padding: 1rem; border-radius: 1rem; background: rgb(255 255 255 / 0.55); text-align: center; }
+.aw-pair p { margin: 0; }
+.aw-pair__faces { display: flex; }
+.aw-pair__faces span + span { margin-left: -12px; }
+.aw-pair__names { font-weight: 700; }
+.aw-pair__pct { font: 900 2.6rem / 1 var(--font-display); color: var(--accent-dark); }
+.aw-pair__note { font-size: 0.82rem; color: var(--ink-soft); }
+.aw-pair__tag { padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--medal-gold-soft); color: #6b5210; font-size: 0.75rem; font-weight: 700; }
+.aw-pair__tag--far { background: var(--medal-silver-soft); color: var(--ink-soft); }
+.aw-juror { display: grid; gap: 0.6rem; padding: 1rem; border-radius: 1rem; background: var(--c-soft); }
+.aw-juror__head { display: flex; align-items: center; gap: 0.6rem; }
+.aw-juror__head h3 { margin: 0; font: 900 1.35rem var(--font-display); color: var(--c-ink); }
+.aw-juror__list { display: grid; gap: 0.3rem; margin: 0; }
+.aw-juror__list div { display: flex; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.3rem; border-bottom: 1px dashed rgb(46 43 69 / 0.2); }
+.aw-juror__list dt { font-size: 0.85rem; }
+.aw-juror__list dd { margin: 0; font-weight: 700; text-align: right; }
+
+/* ----- remix ----- */
+.aw-remixes { list-style: none; margin: 0; padding: 0; }
+.aw-remixes:empty { display: none; }
+.aw-remix { display: grid; gap: 0.35rem; padding: 1rem; border-radius: 1rem; background: var(--c-soft); }
+.aw-remix p { margin: 0; }
+.aw-remix__title { font-weight: 700; color: var(--c-ink); }
+.aw-remix__text { font: italic 600 1rem / 1.4 var(--font-display); }
+.aw-remix__by { font-size: 0.8rem; color: var(--ink-soft); }
+
+.aw-end .panel__in { justify-items: center; text-align: center; }
+
+@media (max-width: 420px) {
+  .aw-pod__row { grid-template-columns: 1.6rem minmax(0, 1fr) auto; }
+  .aw-dots { grid-column: 2; grid-row: 2; }
+  .aw-pod__pts { grid-column: 3; grid-row: 1 / span 2; }
+  .aw-win__octos .octo { width: 64px; }
+  .aw-medals__row { grid-template-columns: 1.4rem 40px minmax(0, 1fr); }
+  .aw-medals__row .octo { width: 40px; }
+  .aw-medals__set { grid-column: 3; }
+  .aw-fact .octo { width: 64px; }
+}
+
+@keyframes aw-open { from { opacity: 0; translate: 0 14px; scale: 0.96; } }
+@keyframes aw-pop { from { opacity: 0; scale: 0.6; } }
+@keyframes aw-wiggle { 25% { rotate: -8deg; } 75% { rotate: 8deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .vault__lock, .aw-env:hover svg, .aw-card.is-fresh .aw-res, .aw-card.is-fresh .aw-win__name { animation: none; }
+}

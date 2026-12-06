@@ -22,12 +22,12 @@
     </div>
   </div>
 
-  <main class="wrap" data-tv data-costumes="../assets/img/costumes/">
+  <main class="wrap" data-tv>
     <section class="sheet panel reveal"><div class="sheet__paper panel__in panel__in--hero">
       <div class="tv-hero">
         <h1 class="rewind-mark rewind-mark--long">Quizzetone<span class="rewind-mark__year">2026</span></h1>
         <p class="tv-hero__kicker">Il quizzetone, non quello di Zambra</p>
-        <p class="lead">Il televoto di fine anno. Apri una domanda e scegli il tuo podio: oro 3 punti, argento 2, bronzo 1. La classifica del club somma i voti di tutti.</p>
+        <p class="lead">Il televoto di fine anno. Apri una domanda e scegli il tuo podio: oro 3 punti, argento 2, bronzo 1. I risultati restano segreti fino alla fine.</p>
         <p class="player" data-player hidden></p>
       </div>
       <div class="octo" aria-hidden="true"><span class="octo__body"></span></div>
@@ -89,18 +89,13 @@
         <p class="tv-q__hint" data-hint hidden></p>
         <div class="tv-opts" role="group" data-opts></div>
         <p class="tv-q__mine" data-mine aria-live="polite"></p>
-        <details class="tv-res">
-          <summary>Classifica del club</summary>
-          <ol class="tv-res__list" data-results></ol>
-          <p class="tv-res__who" data-voters></p>
-        </details>
       </div>
     </details>
   </template>
 
   <nav class="pager" aria-label="Schermate">
     <a class="pager__btn pager__btn--prev" href="recensioni.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="pager__label"><span class="pager__kicker">Indietro</span>Recensioni</span></a>
-    <a class="pager__btn pager__btn--next" href="coming-soon.html"><span class="pager__label"><span class="pager__kicker">Avanti</span>Coming soon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="pager__btn pager__btn--next" href="awards.html"><span class="pager__label"><span class="pager__kicker">Avanti</span>The Awards</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
   </nav>
 
   <script src="../js/paper.js"></script>
@@ -108,6 +103,7 @@
   <script defer src="../js/data/library.js"></script>
   <script defer src="../js/data/quizzetone.js"></script>
   <script defer src="../js/lib/profile.js"></script>
+  <script defer src="../js/lib/televote.js"></script>
   <script defer src="../js/player.js"></script>
   <script defer src="../js/quizzetone.js"></script>
   <script defer src="../js/music.js" data-persist></script>

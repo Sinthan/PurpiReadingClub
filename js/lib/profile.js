@@ -201,6 +201,13 @@
       const files = await Promise.all(ids.map(fetchFile));
       return Object.fromEntries(ids.map((r, i) => [r, merge(files[i], local[r])]));
     },
+    /* Only the files uploaded to the repo (no browser copy), keyed by reader; null = no valid file.
+       Used where everyone must see the same data (The Awards). */
+    async loadFiles() {
+      const ids = Object.keys(P.readers || {});
+      const files = await Promise.all(ids.map(fetchFile));
+      return Object.fromEntries(ids.map((r, i) => [r, files[i]]));
+    },
     /* The export file for a reader, ready to share or download. */
     async exportFile(id) {
       const who = id || this.current();

@@ -1,7 +1,7 @@
 # Purpi Reading Club — Rewind
 
 Static site (HTML + CSS + one small JS module, no build step). Deploy as-is on GitHub Pages.
-Screens, in order: `index.html` → `pages/rewind.html` → `pages/infodump.html` → `pages/recensioni.html` → `pages/quizzetone.html` (prev/next buttons, no navbar).
+Screens, in order: `index.html` → `pages/rewind.html` → `pages/infodump.html` → `pages/recensioni.html` → `pages/quizzetone.html` → `pages/awards.html` → `pages/personale.html` (prev/next buttons, no navbar).
 
 ```
 index.html                 landing
@@ -10,8 +10,8 @@ pages/
   infodump.html            book trivia: pages, us vs Goodreads, years, authors' ages, author + settings maps,
                            screen, awards shelf, one fact per book
   recensioni.html          quotes, quiz, remix, stats on reviews, genres, words-read estimate, "Caso da analizzare"
-  quizzetone.html          "Il quizzetone, non quello di Zambra": televote with club rankings
-  coming-soon.html         locked page ("Coming soon!") until the next section is ready
+  quizzetone.html          "Il quizzetone, non quello di Zambra": televote (results stay secret)
+  awards.html              "Purpi Reading Club 26 - The Awards": results and stats, locked until all 3 files arrive
   personale.html           per-reader page: stats, picks, quote, nickname, suggestions, shareable card
 assets/img/
   logo.png                 original logo
@@ -30,7 +30,7 @@ css/
   layout/                  page shell, panels
   components/              paper, ink, reveal, reader, rewind-mark, button, pager, seal, hbar,
                            octo, stamp, stats, quote, quiz, remix, case-file, action, profile, televote, music
-  pages/                   landing, rewind, infodump, reviews, quizzetone, locked, personale (page-only rules)
+  pages/                   landing, rewind, infodump, reviews, quizzetone, awards, personale (page-only rules)
 js/                        classic scripts (no modules), so pages also work opened from disk
   paper.js                 every page: random paper material, colour and torn edge per sheet
   seal-motion.js           landing: pupils follow mouse (desktop) / scroll (touch)
@@ -38,17 +38,20 @@ js/                        classic scripts (no modules), so pages also work open
   player.js                game pages: "Giochi come X" badge
   data/readers.js          the three readers (shared)
   data/reviews.js          written reviews from the PDF + hand-picked remix presets
-  data/library.js          inside the books: characters, couples, animals, places, twists, scenes
+  data/library.js          the books (with who proposed them) and what is inside: characters, couples,
+                           animals, places, twists, scenes
   data/quizzetone.js       televote questions (each draws its options from library.js)
   data/facts.js            info dump: pool of verified curiosities per book
   data/personal.js         what each reader's shareable card shows
-  quizzetone.js            televote: podium per question, club ranking
+  quizzetone.js            televote: podium per question
+  awards.js                The Awards: counts the votes and builds results, medal table, jury, quiz and remix stats
   infodump.js              one random curiosity per book, new set on every visit
   personale.js             reader picker + 1080x1350 PNG card (download / share)
   nav.js                   soft page changes (no reload) so the music keeps playing; loaded in <head>
   music.js                 generated lo-fi background loop (Web Audio, no files) + floating toggle
   lib/utils.js             shared helpers (sentence split, shuffle, octopus markup)
   lib/profile.js           reader profiles: browser copy + exported files in data/
+  lib/televote.js          televote rules shared by quizzetone.js and awards.js (points, options, podiums)
   quiz.js                  "Indovina chi l'ha scritto": random rounds
   remix.js                 random / curated remixes, filter by reader
 ```
@@ -70,7 +73,7 @@ shows it to everyone. Pages always merge the repo file with the reader's own bro
 
 Data layout and API: top of `js/lib/profile.js`. New games or questions write through
 `PURPI.profile.record(list, value)` or `PURPI.profile.answer(questionId, value)`;
-pages read with `PURPI.profile.load(id)` / `loadAll()`.
+pages read with `PURPI.profile.load(id)` / `loadAll()`; `loadFiles()` reads only the repo files.
 
 ### Reset
 
@@ -84,6 +87,19 @@ Add a question with one line in `js/data/quizzetone.js`, e.g.
 `{ id: "best-pg-maschile", category: "personaggi", title: "Best pg maschile", from: "characters", where: { gender: "m", roles: ["protagonist", "main"] } }`.
 Options come from `js/data/library.js`; add characters/places/etc. there. Votes are saved as
 `answers/quizzetone_<id>` = [gold, silver, bronze] and exported with the reader's file.
+
+## The Awards
+
+`pages/awards.html` shows only a locked "Coming soon!" page until every file in `data/` contains
+Quizzetone votes (the lock lists whose votes have arrived). Then it unlocks by itself, no code change.
+Results use only the repo files, not the browser copy, so everyone sees the same numbers.
+
+- Every award: points 3/2/1 summed, ties share the place; badges "Unanime", "Sul podio di tutti", "Ex aequo".
+  Results are in closed envelopes: tap to open, or "Apri tutte le buste" (remembered per browser).
+- Il Purpi d'oro / di latta: points per book (a character counts for its book), positive awards vs "Gara al ribasso".
+- Medal table, points per book, jury affinities (shared podium picks), per-juror stats and titles,
+  "Indovina chi l'ha scritto" and remix stats.
+- Preview before the unlock: open `pages/awards.html?anteprima` (uses the files uploaded so far).
 
 ## Music
 

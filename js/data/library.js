@@ -1,21 +1,22 @@
 /* What's inside the books the club finished (Anima is still being read, so it is left out).
    Source of the answer options in "Il quizzetone": questions pick from these lists by filter.
+   books: by = the reader who proposed it.
    role: "protagonist" | "main" | "minor"   gender: "m" | "f"   villain: true = antagonist. */
 window.PURPI = Object.assign(window.PURPI || {}, {
   library: {
     books: [
-      { slug: "alchimista", title: "L’alchimista", author: "Paulo Coelho", year: 1988 },
-      { slug: "risposta", title: "Risposta Multipla", author: "Alejandro Zambra", year: 2014 },
-      { slug: "sottosuolo", title: "Ricordi dal sottosuolo", author: "Fëdor Dostoevskij", year: 1864 },
-      { slug: "senzanima", title: "La senzanima", author: "Morgan Owen", year: 2022 },
-      { slug: "algernon", title: "Fiori per Algernon", author: "Daniel Keyes", year: 1966 },
-      { slug: "maestro", title: "Il maestro e Margherita", author: "Michail Bulgakov", year: 1967 },
-      { slug: "piranesi", title: "Piranesi", author: "Susanna Clarke", year: 2020 },
-      { slug: "shylock", title: "Operazione Shylock", author: "Philip Roth", year: 1993 },
-      { slug: "norwegian", title: "Norwegian Wood", author: "Haruki Murakami", year: 1987 },
-      { slug: "intermittenza", title: "L’intermittenza della Morte", author: "José Saramago", year: 2005 },
-      { slug: "shining", title: "Shining", author: "Stephen King", year: 1977 },
-      { slug: "zodiaco", title: "Gli omicidi dello zodiaco", author: "Soji Shimada", year: 1981 },
+      { slug: "alchimista", title: "L’alchimista", author: "Paulo Coelho", year: 1988, by: "pasquale" },
+      { slug: "risposta", title: "Risposta Multipla", author: "Alejandro Zambra", year: 2014, by: "agostino" },
+      { slug: "sottosuolo", title: "Ricordi dal sottosuolo", author: "Fëdor Dostoevskij", year: 1864, by: "domenico" },
+      { slug: "senzanima", title: "La senzanima", author: "Morgan Owen", year: 2022, by: "pasquale" },
+      { slug: "algernon", title: "Fiori per Algernon", author: "Daniel Keyes", year: 1966, by: "agostino" },
+      { slug: "maestro", title: "Il maestro e Margherita", author: "Michail Bulgakov", year: 1967, by: "domenico" },
+      { slug: "piranesi", title: "Piranesi", author: "Susanna Clarke", year: 2020, by: "pasquale" },
+      { slug: "shylock", title: "Operazione Shylock", author: "Philip Roth", year: 1993, by: "agostino" },
+      { slug: "norwegian", title: "Norwegian Wood", author: "Haruki Murakami", year: 1987, by: "domenico" },
+      { slug: "intermittenza", title: "L’intermittenza della Morte", author: "José Saramago", year: 2005, by: "pasquale" },
+      { slug: "shining", title: "Shining", author: "Stephen King", year: 1977, by: "agostino" },
+      { slug: "zodiaco", title: "Gli omicidi dello zodiaco", author: "Soji Shimada", year: 1981, by: "domenico" },
     ],
 
     characters: [
