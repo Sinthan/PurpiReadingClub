@@ -16,6 +16,7 @@ html { overflow-x: hidden; }
   display: flex;
   justify-content: space-between;
   padding: var(--space-3) clamp(1rem, 4vw, 2.5rem);
+  padding-right: calc(4.2rem + env(safe-area-inset-right)); /* room for the music toggle */
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.08em;

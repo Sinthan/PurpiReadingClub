@@ -29,7 +29,7 @@ css/
   base/                    tokens (incl. reader colours), reset, typography
   layout/                  page shell, panels
   components/              paper, ink, reveal, reader, rewind-mark, button, pager, seal, hbar,
-                           octo, stamp, stats, quote, quiz, remix, case-file, action, profile, televote
+                           octo, stamp, stats, quote, quiz, remix, case-file, action, profile, televote, music
   pages/                   landing, rewind, infodump, reviews, quizzetone, locked, personale (page-only rules)
 js/                        classic scripts (no modules), so pages also work opened from disk
   paper.js                 every page: random paper material, colour and torn edge per sheet
@@ -45,6 +45,8 @@ js/                        classic scripts (no modules), so pages also work open
   quizzetone.js            televote: podium per question, club ranking
   infodump.js              one random curiosity per book, new set on every visit
   personale.js             reader picker + 1080x1350 PNG card (download / share)
+  nav.js                   soft page changes (no reload) so the music keeps playing; loaded in <head>
+  music.js                 generated lo-fi background loop (Web Audio, no files) + floating toggle
   lib/utils.js             shared helpers (sentence split, shuffle, octopus markup)
   lib/profile.js           reader profiles: browser copy + exported files in data/
   quiz.js                  "Indovina chi l'ha scritto": random rounds
@@ -82,3 +84,11 @@ Add a question with one line in `js/data/quizzetone.js`, e.g.
 `{ id: "best-pg-maschile", category: "personaggi", title: "Best pg maschile", from: "characters", where: { gender: "m", roles: ["protagonist", "main"] } }`.
 Options come from `js/data/library.js`; add characters/places/etc. there. Votes are saved as
 `answers/quizzetone_<id>` = [gold, silver, bronze] and exported with the reader's file.
+
+## Music
+
+`js/music.js` plays a lo-fi loop generated in the browser (no audio files, no rights to clear).
+Browsers only allow sound after a tap, so it starts on the first tap anywhere; the round button
+top right switches it off (remembered per browser). `js/nav.js` loads pages without reloading,
+so the music does not stop between pages; scripts marked `data-persist` run only once.
+Opened from disk (file://) the site uses normal page loads and the music restarts on each page.
