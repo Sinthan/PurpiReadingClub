@@ -2,10 +2,229 @@
   "format": "purpi-risposte",
   "version": 2,
   "reader": "pasquale",
-  "exportedAt": null,
+  "exportedAt": "2026-12-07T08:04:06.559Z",
   "profile": {
-    "quiz": { "answers": {}, "rounds": {} },
-    "remix": { "events": {}, "saved": {} },
-    "answers": {}
+    "quiz": {
+      "answers": {
+        "mxcyvp2d6rsci7": {
+          "at": "2026-12-07T07:46:47.077Z",
+          "round": "mxcyuznx-1",
+          "book": "sottosuolo",
+          "text": "Un trip psichico nella testa di un sociopatico egocentrico.",
+          "correct": "domenico",
+          "chosen": "agostino",
+          "ok": false,
+          "self": false
+        },
+        "mxcyvw2kmji1l0": {
+          "at": "2026-12-07T07:46:56.156Z",
+          "round": "mxcyuznx-1",
+          "book": "algernon",
+          "text": "Non credo di aver mai avuto davvero paura di qualcosa nella mia vita, prima di leggere di Charlie Gordon.",
+          "correct": "agostino",
+          "chosen": "domenico",
+          "ok": false,
+          "self": false
+        },
+        "mxcyvxx6ergxec": {
+          "at": "2026-12-07T07:46:58.554Z",
+          "round": "mxcyuznx-1",
+          "book": "norwegian",
+          "text": "Sturmtruppen best waifu.",
+          "correct": "pasquale",
+          "chosen": "pasquale",
+          "ok": true,
+          "self": true
+        },
+        "mxcyvzz4uyejxg": {
+          "at": "2026-12-07T07:47:01.216Z",
+          "round": "mxcyuznx-1",
+          "book": "piranesi",
+          "text": "Nel dubbio facciamo male entrambe",
+          "correct": "domenico",
+          "chosen": "domenico",
+          "ok": true,
+          "self": false
+        },
+        "mxcyw1weugnv9i": {
+          "at": "2026-12-07T07:47:03.711Z",
+          "round": "mxcyuznx-1",
+          "book": "maestro",
+          "text": "In poche parole…",
+          "correct": "pasquale",
+          "chosen": "agostino",
+          "ok": false,
+          "self": true
+        },
+        "mxcyw769m4mclv": {
+          "at": "2026-12-07T07:47:10.545Z",
+          "round": "mxcyuznx-1",
+          "book": "zodiaco",
+          "text": "Tanto tanto potenziale ma poco usato, mi è dispiaciuto un botto che ha avuto idee meravigliose, ma si vede che è un debutto.",
+          "correct": "agostino",
+          "chosen": "agostino",
+          "ok": true,
+          "self": false
+        }
+      },
+      "rounds": {
+        "mxcyw76a2ce5o4": {
+          "at": "2026-12-07T07:47:10.546Z",
+          "round": "mxcyuznx-1",
+          "score": 3,
+          "total": 6
+        }
+      }
+    },
+    "remix": {
+      "events": {},
+      "saved": {}
+    },
+    "answers": {
+      "quizzetone_best-pg-maschile": {
+        "at": "2026-12-07T07:52:27.893Z",
+        "value": [
+          "charlie",
+          "pilato",
+          "pipik"
+        ]
+      },
+      "quizzetone_best-pg-femminile": {
+        "at": "2026-12-07T07:53:26.044Z",
+        "value": [
+          "midori",
+          "liza",
+          "alice"
+        ]
+      },
+      "quizzetone_miglior-cattivo": {
+        "at": "2026-12-07T07:54:09.921Z",
+        "value": [
+          "woland",
+          "altro",
+          "jack"
+        ]
+      },
+      "quizzetone_miglior-piantino": {
+        "at": "2026-12-07T07:55:20.687Z",
+        "value": [
+          "sottosuolo",
+          "roth",
+          "watanabe"
+        ]
+      },
+      "quizzetone_a-cena": {
+        "at": "2026-12-07T07:55:51.750Z",
+        "value": [
+          "midori",
+          "sottosuolo",
+          "pilato"
+        ]
+      },
+      "quizzetone_best-couple": {
+        "at": "2026-12-07T07:57:25.746Z",
+        "value": [
+          "morte-violoncellista",
+          "maestro-margherita",
+          "pipik-jinx"
+        ]
+      },
+      "quizzetone_best-pet": {
+        "at": "2026-12-07T07:57:40.512Z",
+        "value": [
+          "algernon",
+          "behemoth-gatto",
+          "banga"
+        ]
+      },
+      "quizzetone_colpo-di-scena": {
+        "at": "2026-12-07T07:58:14.094Z",
+        "value": [
+          "naoko",
+          "caldaia",
+          "berlioz"
+        ]
+      },
+      "quizzetone_scena-azione": {
+        "at": "2026-12-07T07:58:50.296Z",
+        "value": [
+          "varieta",
+          "sparatoria",
+          "anello"
+        ]
+      },
+      "quizzetone_finale": {
+        "at": "2026-12-07T07:59:13.267Z",
+        "value": [
+          "algernon",
+          "alchimista",
+          "sottosuolo"
+        ]
+      },
+      "quizzetone_best-landscape": {
+        "at": "2026-12-07T08:00:11.630Z",
+        "value": [
+          "casa",
+          "sanatorio",
+          "atelier"
+        ]
+      },
+      "quizzetone_copertina": {
+        "at": "2026-12-07T08:00:47.349Z",
+        "value": [
+          "norwegian",
+          "shylock",
+          "risposta"
+        ]
+      },
+      "quizzetone_old-but-gold": {
+        "at": "2026-12-07T08:01:06.835Z",
+        "value": [
+          "algernon",
+          "norwegian",
+          "sottosuolo"
+        ]
+      },
+      "quizzetone_da-regalare": {
+        "at": "2026-12-07T08:01:23.915Z",
+        "value": [
+          "algernon",
+          "intermittenza",
+          "alchimista"
+        ]
+      },
+      "quizzetone_pg-peggiore": {
+        "at": "2026-12-07T08:02:53.002Z",
+        "value": [
+          "evander",
+          "maestro",
+          "raphael"
+        ]
+      },
+      "quizzetone_finale-peggiore": {
+        "at": "2026-12-07T08:03:04.574Z",
+        "value": [
+          "senzanima",
+          "piranesi",
+          "shylock"
+        ]
+      },
+      "quizzetone_piu-faticoso": {
+        "at": "2026-12-07T08:03:12.914Z",
+        "value": [
+          "shining",
+          "shylock",
+          "maestro"
+        ]
+      },
+      "quizzetone_copertina-brutta": {
+        "at": "2026-12-07T08:03:38.103Z",
+        "value": [
+          "zodiaco",
+          "maestro",
+          "shining"
+        ]
+      }
+    }
   }
 }

@@ -2,10 +2,229 @@
   "format": "purpi-risposte",
   "version": 2,
   "reader": "domenico",
-  "exportedAt": null,
+  "exportedAt": "2026-12-07T15:06:43.247Z",
   "profile": {
-    "quiz": { "answers": {}, "rounds": {} },
-    "remix": { "events": {}, "saved": {} },
-    "answers": {}
+    "quiz": {
+      "answers": {
+        "mxd21az5ywb2ia": {
+          "at": "2026-12-07T09:15:07.601Z",
+          "round": "mxd20o8o-1",
+          "book": "norwegian",
+          "text": "Sturmtruppen best waifu.",
+          "correct": "pasquale",
+          "chosen": "pasquale",
+          "ok": true,
+          "self": false
+        },
+        "mxd21gizykyymn": {
+          "at": "2026-12-07T09:15:14.795Z",
+          "round": "mxd20o8o-1",
+          "book": "maestro",
+          "text": "Con alti e bassi si è lasciato leggere.",
+          "correct": "domenico",
+          "chosen": "agostino",
+          "ok": false,
+          "self": true
+        },
+        "mxd21n0skfhybi": {
+          "at": "2026-12-07T09:15:23.212Z",
+          "round": "mxd20o8o-1",
+          "book": "piranesi",
+          "text": "Nel dubbio facciamo male entrambe",
+          "correct": "domenico",
+          "chosen": "domenico",
+          "ok": true,
+          "self": true
+        },
+        "mxd21scft55jf8": {
+          "at": "2026-12-07T09:15:30.111Z",
+          "round": "mxd20o8o-1",
+          "book": "zodiaco",
+          "text": "Primo libro investigativo che ho letto, quando l’ho cominciato mi aspettavo un caso che io dovevo seguire e capire per andare avanti.",
+          "correct": "pasquale",
+          "chosen": "pasquale",
+          "ok": true,
+          "self": false
+        },
+        "mxd21usj8hb829": {
+          "at": "2026-12-07T09:15:33.283Z",
+          "round": "mxd20o8o-1",
+          "book": "shylock",
+          "text": "Non ero razzista ma se Roth non parlava della situazione ebraica per 492 pagine forse rimanevo non razzista (tecnicamente bello però).",
+          "correct": "agostino",
+          "chosen": "agostino",
+          "ok": true,
+          "self": false
+        },
+        "mxd22265fhemzy": {
+          "at": "2026-12-07T09:15:42.845Z",
+          "round": "mxd20o8o-1",
+          "book": "alchimista",
+          "text": "Nonostante abbia una certa età, riesce comunque a farsi sentire giovane.",
+          "correct": "agostino",
+          "chosen": "domenico",
+          "ok": false,
+          "self": false
+        }
+      },
+      "rounds": {
+        "mxd2226781780z": {
+          "at": "2026-12-07T09:15:42.847Z",
+          "round": "mxd20o8o-1",
+          "score": 4,
+          "total": 6
+        }
+      }
+    },
+    "remix": {
+      "events": {},
+      "saved": {}
+    },
+    "answers": {
+      "quizzetone_best-pg-maschile": {
+        "at": "2026-12-07T11:57:53.844Z",
+        "value": [
+          "woland",
+          "hallorann",
+          "piranesi"
+        ]
+      },
+      "quizzetone_best-pg-femminile": {
+        "at": "2026-12-07T11:58:22.496Z",
+        "value": [
+          "margherita",
+          "midori",
+          "cavendish"
+        ]
+      },
+      "quizzetone_miglior-cattivo": {
+        "at": "2026-12-07T11:58:45.262Z",
+        "value": [
+          "woland",
+          "tokiko",
+          "jack"
+        ]
+      },
+      "quizzetone_miglior-piantino": {
+        "at": "2026-12-07T11:59:10.914Z",
+        "value": [
+          "charlie",
+          "maestro",
+          "naoko"
+        ]
+      },
+      "quizzetone_a-cena": {
+        "at": "2026-12-07T11:59:52.460Z",
+        "value": [
+          "heikichi",
+          "azazello",
+          "hallorann"
+        ]
+      },
+      "quizzetone_best-couple": {
+        "at": "2026-12-07T12:00:07.140Z",
+        "value": [
+          "maestro-margherita",
+          "watanabe-midori",
+          "morte-violoncellista"
+        ]
+      },
+      "quizzetone_best-pet": {
+        "at": "2026-12-07T12:00:31.115Z",
+        "value": [
+          "algernon",
+          "uccelli",
+          "behemoth-gatto"
+        ]
+      },
+      "quizzetone_colpo-di-scena": {
+        "at": "2026-12-07T12:01:18.796Z",
+        "value": [
+          "lettera",
+          "azoth",
+          "berlioz"
+        ]
+      },
+      "quizzetone_scena-azione": {
+        "at": "2026-12-07T12:01:40.428Z",
+        "value": [
+          "vento",
+          "varieta",
+          "marea"
+        ]
+      },
+      "quizzetone_finale": {
+        "at": "2026-12-07T12:01:56.327Z",
+        "value": [
+          "algernon",
+          "alchimista",
+          "maestro"
+        ]
+      },
+      "quizzetone_best-landscape": {
+        "at": "2026-12-07T12:02:15.876Z",
+        "value": [
+          "mosca",
+          "tokyo-69",
+          "deserto"
+        ]
+      },
+      "quizzetone_copertina": {
+        "at": "2026-12-07T12:02:34.824Z",
+        "value": [
+          "senzanima",
+          "piranesi",
+          "alchimista"
+        ]
+      },
+      "quizzetone_old-but-gold": {
+        "at": "2026-12-07T12:02:42.697Z",
+        "value": [
+          "algernon",
+          "maestro",
+          "alchimista"
+        ]
+      },
+      "quizzetone_da-regalare": {
+        "at": "2026-12-07T12:02:55.565Z",
+        "value": [
+          "algernon",
+          "alchimista",
+          "intermittenza"
+        ]
+      },
+      "quizzetone_pg-peggiore": {
+        "at": "2026-12-07T12:03:04.746Z",
+        "value": [
+          "iris",
+          "evander",
+          "sottosuolo"
+        ]
+      },
+      "quizzetone_finale-peggiore": {
+        "at": "2026-12-07T12:03:14.522Z",
+        "value": [
+          "senzanima",
+          "shylock",
+          "intermittenza"
+        ]
+      },
+      "quizzetone_piu-faticoso": {
+        "at": "2026-12-07T12:03:27.810Z",
+        "value": [
+          "shylock",
+          "sottosuolo",
+          "shining"
+        ]
+      },
+      "quizzetone_copertina-brutta": {
+        "at": "2026-12-07T12:03:47.570Z",
+        "value": [
+          "sottosuolo",
+          "risposta",
+          "shining"
+        ]
+      }
+    }
   }
 }
